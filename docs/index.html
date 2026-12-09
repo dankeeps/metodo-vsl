@@ -4,34 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System VSL 2.0</title>
-<meta name="claude:search" content="Página de apresentação do System VSL 2.0, um método de criação de VSL (vídeo de vendas) em cinco fases para o Claude Code. Fundo preto, no estilo Apple. A primeira tela tem só três coisas: o título, as cinco fases em cartões de vidro brancos num carrossel 3D (o do centro na frente, os vizinhos menores atrás, dos lados) e o botão Instalar agora. Os cartões passam sozinhos, arrastando para o lado ou clicando num vizinho. No celular, os cartões ficam acima do título. Depois, a instalação em três passos, com o prompt pronto para copiar.">
+<meta name="claude:search" content="Página de apresentação do System VSL 2.0, um método de criação de VSL (vídeo de vendas) em cinco fases para o Claude Code. Visual escuro e sóbrio: fundo quase preto com um eclipse (círculo preto e luz oliva em volta), título em fonte geométrica larga e botão em pílula branca. A primeira tela tem o título, as cinco fases em cartões de vidro escuro e transparente num carrossel 3D e o botão Instalar agora. No celular, os cartões ficam acima do título. Depois, a instalação em três passos, com o prompt pronto para copiar.">
 <meta name="description" content="System VSL 2.0: o método de criação de VSL em cinco fases para o Claude Code. Raio-x, análise de mercado, tese de marketing, escrita e revisão.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000000'/%3E%3Cpath d='M18 21l14 24 14-24' fill='none' stroke='%232997ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0a0a'/%3E%3Cpath d='M18 21l14 24 14-24' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <script>document.documentElement.className += ' js';</script>
 <style>
 :root{
-  /* Plano: fundo preto, no estilo Apple. A primeira tela tem só três coisas: o título, as cinco fases em cartões
-     e o botão Instalar agora. Sem barra no topo, sem subtítulo, sem setas nem marcadores de slide. Sem degradê.
-     Cartões: vidro branco (branco quase opaco, desfoque do que fica atrás e borda clara). A cor de cada fase
-     aparece só nos detalhes: o número da fase e um ou dois elementos da telinha.
-     3D: o cartão do centro na frente; os vizinhos menores, atrás e um pouco virados. No celular, os cartões
-     vêm antes do título. Depois, a instalação em blocos. */
-  --bg:#000000;
-  --bloco:#161617;
-  --tinta:#f5f5f7;
-  --apagado:#a1a1a6;
-  --linha:#2c2c2e;
-  --azul:#0071e3;
-  --link:#2997ff;
-  --fraco:#86868b;
-  --escuro:#1d1d1f;
-  --cinza:#6e6e73;
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Geist","Helvetica Neue","Segoe UI",system-ui,sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Geist","Helvetica Neue","Segoe UI",system-ui,sans-serif;
-  --mono:ui-monospace,"SF Mono","Geist Mono",Menlo,Consolas,monospace;
+  /* Plano: sistema visual escuro e sóbrio, como a referência mandada. Fundo quase preto com um eclipse:
+     um círculo preto grande e uma luz oliva-acinzentada em volta, que some embaixo. Título em fonte geométrica larga,
+     texto em sans neutra, botão em pílula branca com a seta num círculo preto.
+     Cartões: vidro escuro e transparente, com desfoque do que fica atrás e borda fina; a cor de cada fase só nos detalhes.
+     3D: o cartão do centro na frente; os vizinhos menores, atrás e um pouco virados. No celular, cartões antes do título. */
+  --bg:#0a0a0a;
+  --tinta:#f4f4f2;
+  --apagado:rgba(244,244,242,.64);
+  --fraco:rgba(244,244,242,.44);
+  --borda:rgba(255,255,255,.12);
+  --borda-fraca:rgba(255,255,255,.07);
+  --display:"Sora","Inter",system-ui,sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
   --carta:min(320px,74vw);
   --abre:.88;
   color-scheme:dark;
@@ -39,125 +34,124 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tinta);font-family:var(--body);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-.miolo{width:min(980px,100% - 40px);margin-inline:auto}
+body{margin:0;background:var(--bg);color:var(--tinta);font-family:var(--body);font-size:16px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.miolo{width:min(760px,100% - 40px);margin-inline:auto}
 .so-leitor{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* ---------- 1. A primeira tela: título, cartões e botão ---------- */
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-x:clip;padding:clamp(40px,7vh,72px) 0}
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-x:clip;padding:clamp(40px,7vh,72px) 0}
 @supports not (overflow-x:clip){.hero{overflow:hidden}}
-h1{margin:0 20px;font-family:var(--display);font-weight:700;font-size:clamp(2.75rem,10vw,5.25rem);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
-h1 .versao{color:var(--link)}
+/* O eclipse: círculo preto no centro, luz oliva em volta, e o pé que some no fundo da página. */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;--r:34vmax;background:linear-gradient(to bottom,rgba(10,10,10,0) 72%,var(--bg) 100%),radial-gradient(circle at 50% 48%,#050505 0,#070707 calc(var(--r) - 2vmax),#1b1a16 var(--r),#47463c calc(var(--r) + 6vmax),#7b7a6b calc(var(--r) + 16vmax),#a3a291 calc(var(--r) + 30vmax),#b4b3a2 calc(var(--r) + 44vmax))}
+h1{margin:0 20px;font-family:var(--display);font-weight:600;font-size:clamp(2.5rem,8.4vw,4.75rem);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
 .mesa{align-self:stretch;margin-top:clamp(36px,6vh,56px);display:flex;flex-direction:column;align-items:center}
 
 /* Sem o script, as fases ficam numa fileira com rolagem lateral. Com ele, viram o carrossel 3D. */
 .palco{list-style:none;margin:0;width:100%;padding:6px max(20px,calc(50% - var(--carta) / 2)) 24px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
 .carta{flex:0 0 var(--carta);display:flex;scroll-snap-align:center;text-align:left}
 .js .palco{display:grid;justify-items:center;padding:10px 0;overflow:visible;perspective:1200px;perspective-origin:50% 50%;touch-action:pan-y}
-.js .palco:focus-visible{outline-offset:-2px;border-radius:24px}
+.js .palco:focus-visible{outline-offset:-2px;border-radius:20px}
 .js .carta{grid-area:1 / 1;width:var(--carta);min-width:0;transition:transform .7s cubic-bezier(.22,.8,.2,1),opacity .45s ease;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
 .js .carta.centro{cursor:grab}
 .js .palco.puxando .carta{cursor:grabbing}
 .js .palco.puxando .cartao::after{transition:none}
-/* Onde cada cartão começa, antes de o script assumir: o 1 no centro, o 2 à direita e o 5 à esquerda. */
 .js .carta:nth-child(1){z-index:20}
 .js .carta:nth-child(2){z-index:16;--sombra:.22;transform:translate3d(calc(var(--carta) * var(--abre)),0,-200px) rotateY(-14deg) scale(.84)}
 .js .carta:nth-child(5){z-index:16;--sombra:.22;transform:translate3d(calc(var(--carta) * var(--abre) * -1),0,-200px) rotateY(14deg) scale(.84)}
 .js .carta:nth-child(3),.js .carta:nth-child(4){z-index:12;opacity:0}
 
-/* O vidro branco */
-.cartao{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;padding:12px 12px 22px;border-radius:30px;color:var(--escuro);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 1.5px 0 #fff,0 28px 60px -24px rgba(0,0,0,.9)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cartao{background:rgba(255,255,255,.95)}}
+/* O vidro: escuro e transparente, com desfoque do que fica atrás e borda fina. */
+.cartao{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 10px 20px;border-radius:18px;color:var(--tinta);background:rgba(22,22,20,.42);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 0 0 1px var(--borda),inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -28px rgba(0,0,0,.8)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cartao{background:rgba(22,22,20,.86)}}
 .cartao::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--sombra,0);pointer-events:none;transition:opacity .7s cubic-bezier(.22,.8,.2,1)}
-.figura{height:176px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:center}
+.figura{height:172px;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px var(--borda-fraca);display:flex;flex-direction:column;justify-content:center}
 .texto{flex:1;display:flex;flex-direction:column;padding:18px 10px 0}
-.fase-n{margin:0;color:var(--cor);font-size:.8125rem;font-weight:600;letter-spacing:-.005em}
-.cartao h2{margin:3px 0 0;font-family:var(--display);font-weight:700;font-size:1.875rem;line-height:1.1;letter-spacing:-.022em}
-.desc{margin:8px 0 0;color:#515154;font-size:1rem;line-height:1.42;letter-spacing:-.012em}
-.entrega{margin:auto 0 0;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:#58585d;font-size:.8125rem}
-.entrega code{padding:5px 10px;border-radius:9px;background:rgba(0,0,0,.06);color:var(--escuro);font-family:var(--mono);font-size:.75rem;letter-spacing:0;overflow-wrap:anywhere}
+.fase-n{margin:0;color:var(--cor);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.cartao h2{margin:6px 0 0;font-family:var(--display);font-weight:600;font-size:1.625rem;line-height:1.12;letter-spacing:-.03em}
+.desc{margin:8px 0 0;color:var(--apagado);font-size:.9375rem;line-height:1.45}
+.entrega{margin:auto 0 0;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--fraco);font-size:.8125rem}
+.entrega code{padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--borda-fraca);color:var(--tinta);font-family:var(--mono);font-size:.75rem;letter-spacing:0;overflow-wrap:anywhere}
 
 /* O que aparece na telinha de cada fase. A cor da fase só nos detalhes. */
-.mock-tit{margin:0 0 10px;color:var(--cinza);font-size:.75rem;font-weight:600;letter-spacing:0}
+.mock-tit{margin:0 0 10px;color:var(--fraco);font-size:.75rem;font-weight:500;letter-spacing:0}
 .tempo{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.tempo li{display:grid;grid-template-columns:40px minmax(0,1fr) 38%;align-items:center;gap:10px;font-size:.8125rem;font-weight:500;letter-spacing:-.01em}
+.tempo li{display:grid;grid-template-columns:40px minmax(0,1fr) 38%;align-items:center;gap:10px;font-size:.8125rem;font-weight:500}
 .tempo time{color:var(--fraco);font-family:var(--mono);font-size:.71875rem;font-weight:400;letter-spacing:0;font-variant-numeric:tabular-nums}
-.tempo i{display:block;height:6px;border-radius:3px;background:var(--cor);width:calc(var(--w) * 100%)}
+.tempo i{display:block;height:5px;border-radius:3px;background:var(--cor);width:calc(var(--w) * 100%)}
 .vsls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
-.vsl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 10px 9px;border-radius:12px;background:#f2f2f7;font-size:.9375rem;font-weight:600;line-height:1.1}
-.vsl::before{content:"";width:0;height:0;margin-bottom:4px;border-left:8px solid #aeaeb2;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.vsl small{color:var(--cinza);font-size:.6875rem;font-weight:400;letter-spacing:0}
-.vsl.ref{box-shadow:inset 0 0 0 2px var(--cor)}
+.vsl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 10px 9px;border-radius:10px;background:rgba(255,255,255,.06);font-size:.9375rem;font-weight:600;line-height:1.1}
+.vsl::before{content:"";width:0;height:0;margin-bottom:4px;border-left:8px solid rgba(255,255,255,.4);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vsl small{color:var(--fraco);font-size:.6875rem;font-weight:400;letter-spacing:0}
+.vsl.ref{box-shadow:inset 0 0 0 1.5px var(--cor)}
 .vsl.ref::before{border-left-color:var(--cor)}
-.vsl em{position:absolute;top:-9px;right:6px;padding:2px 7px;border-radius:99px;background:var(--cor);color:#fff;font-size:.625rem;font-style:normal;font-weight:600;letter-spacing:0;line-height:1.4}
-.eixos{margin:12px 0 0;color:var(--cinza);font-size:.6875rem;letter-spacing:0}
+.vsl em{position:absolute;top:-9px;right:6px;padding:2px 7px;border-radius:99px;background:var(--cor);color:#0a0a0a;font-size:.625rem;font-style:normal;font-weight:600;letter-spacing:0;line-height:1.4}
+.eixos{margin:12px 0 0;color:var(--fraco);font-size:.6875rem;letter-spacing:0}
 .secoes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.secoes li{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:9px;background:#f2f2f7;font-size:.8125rem;font-weight:500;letter-spacing:-.01em}
+.secoes li{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.06);font-size:.8125rem;font-weight:500}
 .secoes li::before{content:"✓";color:var(--cor);font-size:.75rem;font-weight:700}
-.secoes li.outline{grid-column:1 / -1;background:var(--cor);color:#fff}
-.secoes li.outline::before{content:"↳";color:#fff}
-.msg{padding:12px 14px 14px;border-radius:16px 16px 16px 6px;background:#f2f2f7}
-.msg-cab{margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;font-size:.78125rem;font-weight:600;letter-spacing:-.01em}
+.secoes li.outline{grid-column:1 / -1;background:var(--cor);color:#0a0a0a}
+.secoes li.outline::before{content:"↳";color:#0a0a0a}
+.msg{padding:12px 14px 14px;border-radius:14px 14px 14px 5px;background:rgba(255,255,255,.06)}
+.msg-cab{margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;font-size:.78125rem;font-weight:600}
 .msg-cab time{color:var(--fraco);font-family:var(--mono);font-size:.6875rem;font-weight:400;letter-spacing:0}
-.txt{display:block;height:7px;border-radius:4px;background:rgba(0,0,0,.13);width:var(--w)}
+.txt{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.16);width:var(--w)}
 .txt + .txt{margin-top:7px}
 .acoes{margin-top:10px;display:flex;gap:6px}
-.acoes span{padding:6px 11px;border-radius:99px;font-size:.75rem;font-weight:600;letter-spacing:-.01em}
-.acoes .ok{background:var(--cor);color:#fff}
-.acoes .prox{background:#f2f2f7;color:var(--escuro)}
+.acoes span{padding:6px 11px;border-radius:99px;font-size:.75rem;font-weight:600}
+.acoes .ok{background:var(--cor);color:#0a0a0a}
+.acoes .prox{background:rgba(255,255,255,.08);color:var(--tinta)}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.checks li{display:flex;align-items:center;gap:9px;font-size:.84375rem;font-weight:500;letter-spacing:-.01em}
-.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--cor);color:#fff;font-size:.6875rem;font-weight:700}
+.checks li{display:flex;align-items:center;gap:9px;font-size:.84375rem;font-weight:500}
+.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--cor);color:#0a0a0a;font-size:.6875rem;font-weight:700}
 
+/* Botão: pílula branca com a seta num círculo preto. */
 .cta{margin-top:clamp(32px,5vh,48px);padding:0 20px}
-.botao{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:980px;background:var(--azul);color:#fff;font-size:1.0625rem;font-weight:500;letter-spacing:-.015em;line-height:1.2;text-decoration:none;transition:background-color .2s ease,transform .2s ease}
-.botao:hover{background:#0077ed}
-.botao:active{transform:scale(.98)}
-.botao svg{width:14px;height:14px;display:block}
+.botao,.copiar{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border:0;border-radius:999px;background:#fff;color:#0a0a0a;font-family:var(--body);font-size:.9375rem;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .2s ease,background-color .2s ease}
+.botao:hover,.copiar:hover{background:#e9e9e6}
+.botao:active,.copiar:active{transform:scale(.98)}
+.seta{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0a0a0a;color:#fff}
+.seta svg{width:14px;height:14px;display:block}
 
 /* ---------- 2. Como instalar ---------- */
-.instalar{border-top:1px solid var(--linha);padding:clamp(72px,11vh,120px) 0 clamp(64px,10vh,104px)}
-.instalar h2{margin:0;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.07;letter-spacing:-.022em;text-wrap:balance}
-.lead{margin:12px auto 0;max-width:30ch;text-align:center;color:var(--apagado);font-size:clamp(1.1875rem,2vw,1.5rem);line-height:1.25;letter-spacing:-.012em;text-wrap:balance}
-.bento{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.tile{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:32px;border-radius:28px;background:var(--bloco)}
+.instalar{padding:clamp(72px,11vh,120px) 0 clamp(64px,10vh,104px)}
+.instalar h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,2.75rem);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:40ch;color:var(--apagado);font-size:1.0625rem;line-height:1.45;text-wrap:balance}
+.bento{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:28px 30px;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--borda)}
 .tile.largo{grid-column:1 / -1}
-.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--linha);font-size:.9375rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
-.tile h3{margin:16px 0 0;font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2;letter-spacing:-.018em;text-wrap:balance}
-.tile .det{margin:8px 0 0;color:var(--apagado);font-size:1.0625rem;text-wrap:pretty}
-.bolha{display:inline-block;margin:16px 0 0;padding:10px 18px 11px;border-radius:22px 22px 6px 22px;background:var(--azul);color:#fff;font-size:1.1875rem;font-weight:500;line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
+.n{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fraco);font-variant-numeric:tabular-nums}
+.tile h3{margin:10px 0 0;font-family:var(--display);font-weight:600;font-size:1.375rem;line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.tile .det{margin:8px 0 0;color:var(--apagado);font-size:.9375rem;text-wrap:pretty}
+.bolha{display:inline-block;margin:16px 0 0;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--borda);color:var(--tinta);font-family:var(--mono);font-size:.9375rem;line-height:1.3;letter-spacing:0;white-space:nowrap}
 .bolha + .det{margin-top:14px}
-.prompt{align-self:stretch;margin-top:20px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--linha)}
-.prompt code{flex:1;min-width:0;color:var(--tinta);font-family:var(--mono);font-size:.9375rem;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.prompt{align-self:stretch;margin-top:20px;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:12px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px var(--borda-fraca)}
+.prompt code{flex:1;min-width:0;color:var(--tinta);font-family:var(--mono);font-size:.875rem;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .prompt .url{display:inline-block;max-width:100%}
-.copiar{flex:none;min-width:100px;padding:10px 18px;border:0;border-radius:980px;background:var(--azul);color:#fff;font-family:var(--body);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;line-height:1.2;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.copiar:hover{background:#0077ed}
-.copiar[data-ok]{background:var(--tinta);color:#000}
+.copiar{flex:none;padding:10px 20px}
+.copiar[data-ok]{background:#d8f5e6}
 .aviso{margin:0;color:var(--apagado);font-size:.9375rem}
 .aviso:not(:empty){margin-top:10px}
-.fatos{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--linha);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.fatos dt{color:var(--fraco);font-size:.8125rem}
-.fatos dd{margin:4px 0 0;font-size:1.0625rem;line-height:1.35}
+.fatos{margin:36px 0 0;padding-top:24px;border-top:1px solid var(--borda-fraca);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fatos dt{color:var(--fraco);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.fatos dd{margin:6px 0 0;font-size:.9375rem;line-height:1.4}
 
-.rodape{border-top:1px solid var(--linha);padding:18px 0 28px;color:var(--fraco);font-size:.75rem;letter-spacing:-.005em}
+.rodape{border-top:1px solid var(--borda-fraca);padding:18px 0 28px;color:var(--fraco);font-size:.75rem}
 .rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .rodape p{margin:0}
 
 @media (max-width:640px){
   :root{--abre:.6}
-  /* No celular, os cartões vêm antes do título. */
+  .hero::before{--r:52vw}
   .mesa{order:-1;margin-top:0}
   .hero h1{margin-top:clamp(28px,5vh,44px)}
   .bento,.fatos{grid-template-columns:minmax(0,1fr)}
   .tile{padding:24px}
-  .tile h3{font-size:1.3125rem}
-  .prompt{flex-direction:column;align-items:stretch;gap:14px;padding:16px}
-  .copiar{width:100%;padding:13px 18px}
+  .prompt{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+  .copiar{justify-content:center}
 }
 @media (max-width:420px){
-  .cartao h2{font-size:1.6875rem}
-  .bolha{font-size:1.0625rem}
+  .cartao h2{font-size:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
@@ -173,7 +167,7 @@ h1 .versao{color:var(--link)}
 
   <div class="mesa" id="mesa" role="group" aria-roledescription="carrossel" aria-label="As 5 fases do método">
     <ol class="palco" id="palco" tabindex="0" aria-label="As 5 fases, em ordem" aria-describedby="dica">
-      <li class="carta" style="--cor:#0058b0">
+      <li class="carta" style="--cor:#5aa2ff">
         <article class="cartao">
           <div class="figura" aria-hidden="true">
             <p class="mock-tit">Raio-x da V1</p>
@@ -192,7 +186,7 @@ h1 .versao{color:var(--link)}
           </div>
         </article>
       </li>
-      <li class="carta" style="--cor:#5b36c4">
+      <li class="carta" style="--cor:#a98bff">
         <article class="cartao">
           <div class="figura" aria-hidden="true">
             <p class="mock-tit">Lado a lado</p>
@@ -211,7 +205,7 @@ h1 .versao{color:var(--link)}
           </div>
         </article>
       </li>
-      <li class="carta" style="--cor:#a8360a">
+      <li class="carta" style="--cor:#ff8a3d">
         <article class="cartao">
           <div class="figura" aria-hidden="true">
             <p class="mock-tit">03-tese.md</p>
@@ -231,7 +225,7 @@ h1 .versao{color:var(--link)}
           </div>
         </article>
       </li>
-      <li class="carta" style="--cor:#136a2c">
+      <li class="carta" style="--cor:#3ddc97">
         <article class="cartao">
           <div class="figura" aria-hidden="true">
             <div class="msg">
@@ -250,7 +244,7 @@ h1 .versao{color:var(--link)}
           </div>
         </article>
       </li>
-      <li class="carta" style="--cor:#ad1457">
+      <li class="carta" style="--cor:#ff5c8a">
         <article class="cartao">
           <div class="figura" aria-hidden="true">
             <p class="mock-tit">Relatório da revisão</p>
@@ -275,9 +269,7 @@ h1 .versao{color:var(--link)}
   </div>
 
   <div class="cta">
-    <a class="botao" id="ir-instalar" href="#instalar">Instalar agora
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path></svg>
-    </a>
+    <a class="botao" id="ir-instalar" href="#instalar">Instalar agora<span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path></svg></span></a>
   </div>
 </section>
 
@@ -288,7 +280,7 @@ h1 .versao{color:var(--link)}
 
     <ol class="bento">
       <li class="tile largo">
-        <span class="n" aria-hidden="true">1</span>
+        <span class="n" aria-hidden="true">Passo 1</span>
         <h3>Abra o Claude Code e mande o seguinte prompt:</h3>
         <div class="prompt">
           <code id="texto-prompt">Instale este plugin do Claude Code: <span class="url">https://github.com/<wbr>dankeeps/<wbr>metodo-vsl</span></code>
@@ -297,12 +289,12 @@ h1 .versao{color:var(--link)}
         <p class="aviso" id="aviso" role="status"></p>
       </li>
       <li class="tile">
-        <span class="n" aria-hidden="true">2</span>
+        <span class="n" aria-hidden="true">Passo 2</span>
         <h3>Feche e abra o Claude Code.</h3>
         <p class="det">As skills entram na sessão seguinte.</p>
       </li>
       <li class="tile">
-        <span class="n" aria-hidden="true">3</span>
+        <span class="n" aria-hidden="true">Passo 3</span>
         <h3>Diga a frase que ativa o método:</h3>
         <p class="bolha">vamos fazer uma VSL</p>
         <p class="det">A skill pergunta a oferta e o expert, cria o projeto e chama uma fase de cada vez.</p>
