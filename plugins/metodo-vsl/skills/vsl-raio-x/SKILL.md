@@ -226,7 +226,7 @@ CRENÇAS tem três grupos no arquivo: a **crença que a VSL quebra** (o que o p�
 
 ## O tom
 
-Regra 4. Escreva a informação, e não "a VSL diz que". O usuário já corrigiu isso mais de uma vez: nada de resposta inflada, nada de telegrama. Uma frase que se sustenta, depois o detalhe que importa.
+Regra 3. Escreva a informação, e não "a VSL diz que". O usuário já corrigiu isso mais de uma vez: nada de resposta inflada, nada de telegrama. Uma frase que se sustenta, depois o detalhe que importa.
 
 Exemplo de tom e de profundidade: `referencias/exemplos/raio-x-exemplo.md`. É um raio-x de antes deste modelo: não tem FORMATO, PROVAS nem a tabela de minutagem, e os títulos estão em outro nível. A estrutura que vale é a do `raio-x.md` que já está na pasta do concorrente. O exemplo é de outra oferta: nada dele entra no seu raio-x.
 

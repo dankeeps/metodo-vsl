@@ -16,7 +16,7 @@
 2. Mais de 80% da copy já existe: as dores, os desejos, as crenças, as promessas e as provas estão nas VSLs que rodam no mercado e no que o expert conta.
 3. Os 20% que faltam estão no One Belief: *"Esta nova oportunidade é a chave para satisfazer seu desejo e só é alcançável através do meu novo mecanismo."*
 
-Daí sai a lógica das etapas: primeiro recolher o que já existe (raio-x e análise de mercado), depois decidir os 20% (tese), depois planejar (outline) e só então escrever.
+Daí sai a lógica das etapas: primeiro recolher o que já existe (raio-x e análise de mercado), depois decidir os 20% e planejar o roteiro (a tese, com o outline dentro dela) e só então escrever.
 
 ## De onde veio cada etapa
 
@@ -27,10 +27,9 @@ O método juntou dois processos que eram usados em sequência: o **one pager** (
 | #00 Preparação | Plano de implementação do one pager: uma pasta por projeto, VSLs transcritas, uma conversa por concorrente. |
 | #01 Raio-X | Etapas *Mercado* e *Persona* do one pager. |
 | #02 Análise de mercado | A comparação dos outlines das três VSLs, do one pager, mais a bíblia do nicho, do roteiro de escrita. |
-| #03 Tese de marketing | Etapas *Expert* e *Brief* do one pager; arquitetura do produto e plausibilidade, do roteiro de escrita; e o banco de argumentos. |
-| #04 Outline | Etapa *Outline* do one pager; escolha de formato, sequência de blocos e checklist, do roteiro de escrita. |
-| #05 Escrita | A escrita bloco a bloco, do roteiro de escrita. |
-| #06 Revisão | Não existia. Foi criada porque a repetição só aparece quando se lê o roteiro inteiro. |
+| #03 Tese de marketing | Etapas *Expert*, *Brief* e *Outline* do one pager; arquitetura do produto, plausibilidade, escolha de formato, sequência de blocos e checklist, do roteiro de escrita; e o banco de argumentos. O outline fica dentro da tese, no mesmo arquivo. |
+| #04 Escrita | A escrita bloco a bloco, do roteiro de escrita. |
+| #05 Revisão | Não existia. Foi criada porque a repetição só aparece quando se lê o roteiro inteiro. |
 
 Os prompts originais estão em `prompts-originais.md`.
 
@@ -60,13 +59,13 @@ O banco de argumentos já ligava cada ponto lógico ao que os concorrentes dizia
 
 O bloco do mecanismo da solução explicava as fases por inteiro. O Product Build Up explicava as mesmas fases de novo. Depoimento, lista e escassez também voltavam em três ou quatro blocos.
 
-**No método:** o MAPA DE ARGUMENTOS do outline dá uma casa para cada argumento. O script avisa quando um argumento aparece fora dela (`bloco NN` e `revisar`).
+**No método:** o MAPA DE ARGUMENTOS, no outline da tese, dá uma casa para cada argumento. O script avisa quando um argumento aparece fora dela (`bloco NN` e `revisar`).
 
 ### 5. O checklist vinha depois das decisões
 
 Só na véspera da escrita se descobriu o que faltava: entregáveis, preço, bônus, plataforma, garantia. O roteiro saiu com dezenas de colchetes.
 
-**No método:** a entrevista do expert e o brief vêm antes de fechar a tese. O que ficar faltando entra em PENDÊNCIAS ACEITAS no outline: o copywriter sabe antes de escrever.
+**No método:** a entrevista do expert e o brief vêm antes de fechar a tese. O que ficar faltando entra em PENDÊNCIAS ACEITAS, na tese: o copywriter sabe antes de escrever.
 
 ### 6. Lead trocada no fim
 
@@ -78,14 +77,14 @@ O bloco do mecanismo foi escrito para continuar a lead 1. O vídeo foi gravado c
 
 Uma palavra foi vetada no meio da escrita. Os blocos seguintes obedeceram; os que já estavam aprovados continuaram com ela, e ela foi parar no vídeo. O nome do mecanismo também mudou de grafia no caminho.
 
-**No método:** PALAVRAS PROIBIDAS e TERMOS OFICIAIS ficam no outline, e a conferência passa por todos os blocos, inclusive os aprovados.
+**No método:** PALAVRAS PROIBIDAS e TERMOS OFICIAIS ficam na tese, na parte do outline, e a conferência passa por todos os blocos, inclusive os aprovados.
 
-### 8. Número diferente do da tese
+### 8. O mesmo número dito de dois jeitos
 
-O roteiro citava um estudo com um número, e a tese e o banco tinham outro para o mesmo estudo. A idade de consultório do expert aparecia com dois valores.
+A idade de consultório do expert aparecia com dois valores no mesmo roteiro: 20 anos num bloco, 21 em outro.
 
-**No método:** todo número do roteiro é conferido contra a tese, o banco, o material do expert e o outline. O que não estiver em nenhum aparece no relatório, e valores parecidos na mesma unidade são listados juntos.
+**No método:** valores parecidos na mesma unidade são listados juntos no relatório (`bloco NN` e `revisar`), para o copywriter decidir qual fica.
 
 ## O que continua igual
 
-O que já funcionava ficou: uma conversa por concorrente, as perguntas do one pager, o tom de briefing, um bloco por mensagem com notas e espera pela revisão, e tudo que falta marcado entre colchetes.
+O que já funcionava ficou: uma conversa por concorrente, as perguntas do one pager, o tom de briefing e um bloco por mensagem, com notas e espera pela revisão.

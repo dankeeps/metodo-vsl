@@ -1,12 +1,12 @@
 ---
 name: vsl-revisao
-description: "Etapa #06 do Método VSL: revisa o roteiro inteiro depois que todos os blocos foram escritos e gera o arquivo final. Procura o que se repete entre blocos (o mesmo trecho, a mesma ideia, o mesmo argumento em mais de um lugar), números que não batem com a tese, palavras proibidas, estudos acima do teto e dados ainda entre colchetes; propõe os cortes, aplica os que o usuário aprovar e junta tudo em um roteiro só. Use quando pedirem para revisar a VSL, achar repetição ou redundância, enxugar o roteiro, listar pendências para o expert, testar uma lead alternativa no roteiro, ou juntar e fechar o roteiro final."
+description: "Etapa #05 do Método VSL: revisa o roteiro inteiro depois que todos os blocos foram escritos e gera o arquivo final. Procura o que se repete entre blocos (o mesmo trecho, a mesma ideia, o mesmo argumento em mais de um lugar), o mesmo número dito de dois jeitos, palavras proibidas, estudos acima do teto e dados ainda entre colchetes; propõe os cortes, aplica os que o usuário aprovar e junta tudo em um roteiro só. Use quando pedirem para revisar a VSL, achar repetição ou redundância, enxugar o roteiro, listar pendências para o expert, testar uma lead alternativa no roteiro, ou juntar e fechar o roteiro final."
 ---
 
-# #06 — Revisão e roteiro final
+# #05 — Revisão e roteiro final
 
-**Entra:** todos os blocos escritos e aprovados (etapa #05).
-**Sai:** `06-revisao.md` (o relatório e as decisões) e `06-vsl-final.md` (o roteiro).
+**Entra:** todos os blocos escritos e aprovados (etapa #04).
+**Sai:** `05-revisao.md` (o relatório e as decisões) e `05-vsl-final.md` (o roteiro).
 
 Bloco a bloco, cada parte parece boa. A repetição só aparece quando se lê tudo junto. Esta etapa lê tudo junto.
 
@@ -27,12 +27,12 @@ vsl.py status
 vsl.py revisar
 ```
 
-`revisar` grava `06-revisao.md` com oito seções. A primeira linha do arquivo traz o resultado: quantos pontos de `ATENÇÃO`, por tipo, e quantos pares para `VER`.
+`revisar` grava `05-revisao.md` com oito seções. A primeira linha do arquivo traz o resultado: quantos pontos de `ATENÇÃO`, por tipo, e quantos pares para `VER`.
 
 1. **Minutagem:** cada bloco contra o alvo do outline, e o total.
 2. **Pendências entre colchetes.**
 3. **Palavras proibidas e termos oficiais.**
-4. **Números:** os que não estão na tese, no banco, no expert nem no outline; e valores parecidos na mesma unidade ("20 anos" num bloco e "21 anos" em outro).
+4. **Números:** valores parecidos na mesma unidade ("20 anos" num bloco e "21 anos" em outro).
 5. **Repetição entre blocos:** trechos iguais, a mesma ideia em dois blocos, e argumento fora da casa dele no mapa.
 6. **Estudos e fontes** contra o teto. Conta como estudo cada fonte nomeada e cada vez que o roteiro cita estudo sem dizer de quem é.
 7. **Trechos idênticos aos dos concorrentes.**
@@ -57,15 +57,14 @@ Para cada ponto, uma linha com a sua proposta. Não aplique nada ainda.
 | # | O que | Onde | Proposta |
 |---|---|---|---|
 | 1 | Lista dos alimentos dita por inteiro duas vezes | blocos 01 e 02 | Fica no 02, que é a casa dela. No 01 vira uma frase. |
-| 2 | "82% recuperam 50% do peso" | bloco 06 | A tese diz 25%. Corrigir para o número da tese, ou conferir com o expert. |
+| 2 | "20 anos de consultório" e "21 anos de consultório" | blocos 03 e 07 | É o mesmo dado dito de dois jeitos. Fica um só. |
 | 3 | "Clica no botão aqui embaixo" | blocos 08, 09 e 10 | Manter: é chamada para a ação, repetida de propósito. |
 
 Como decidir:
 
 - **Argumento repetido:** fica no bloco em que ele mora, pelo mapa de argumentos. Nos outros, corta ou vira lembrete de uma frase.
 - **Repetição de propósito** (chamada para a ação, bordão, o nome do mecanismo): pode ficar. Diga que é de propósito.
-- **Número que diverge:** vale o da tese. Se o do bloco é que está certo, corrige-se a tese primeiro.
-- **Número sem fonte:** ou o dado é real e vai para a tese ou para o `03-expert.md`, ou vira colchete.
+- **O mesmo número dito de dois jeitos:** fica um só. Se ele está na tese, vale o da tese; se o do bloco é que está certo, corrige-se a tese primeiro.
 - **Estudo acima do teto:** proponha qual sai. Fica o que sustenta ponto lógico; sai o que só enfeita.
 - **Bloco fora da minutagem em mais de 10%:** diga quanto, e o que cortaria ou acrescentaria.
 
@@ -103,7 +102,7 @@ vsl.py juntar
 vsl.py juntar --lead 2
 ```
 
-Gera `06-vsl-final.md` com o total de palavras, a duração e todos os blocos em ordem, sem as Notas. O script avisa se ainda há colchete ou bloco sem aprovação.
+Gera `05-vsl-final.md` com o total de palavras, a duração e todos os blocos em ordem, sem as Notas. O script avisa se ainda há colchete ou bloco sem aprovação.
 
 Mostre ao usuário o total, a duração, o que ficou pendente e onde está o arquivo. Quando ele aprovar:
 

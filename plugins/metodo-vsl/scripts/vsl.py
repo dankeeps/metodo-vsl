@@ -9,9 +9,8 @@ O que não pode depender de "confiar no chat" fica aqui:
   - conferir, frase por frase, se cada citação existe mesmo na transcrição;
   - medir palavras e minutagem de cada bloco;
   - comparar a estrutura dos concorrentes lado a lado;
-  - travar a escrita enquanto a tese e o outline não estão completos;
-  - achar repetição entre blocos, número que não está na tese,
-    palavra proibida e estudo acima do teto;
+  - travar a escrita enquanto a tese (com o outline dentro dela) não está completa;
+  - achar repetição entre blocos, palavra proibida e estudo acima do teto;
   - listar o que ficou entre [COLCHETES];
   - juntar o roteiro final.
 
@@ -40,13 +39,12 @@ DIR_CONC = "01-concorrentes"
 ARQ_ORIGINAL = ".original.md"  # cópia intocada da transcrição, guardada no cadastro (para desfazer marcação)
 ARQ_MERCADO = "02-mercado.md"
 ARQ_EXPERT = "03-expert.md"
-ARQ_TESE = "03-tese.md"
+ARQ_TESE = "03-tese.md"  # a tese de marketing, com o outline dentro dela
 ARQ_ARGS = "03-argumentos.md"
-ARQ_OUTLINE = "04-outline.md"
-DIR_BLOCOS = "05-blocos"
+DIR_BLOCOS = "04-blocos"
 DIR_LEADS = "leads"
-ARQ_REVISAO = "06-revisao.md"
-ARQ_FINAL = "06-vsl-final.md"
+ARQ_REVISAO = "05-revisao.md"
+ARQ_FINAL = "05-vsl-final.md"
 
 RAIZ_PLUGIN = Path(__file__).resolve().parent.parent
 DIR_MODELOS = RAIZ_PLUGIN / "modelos"
@@ -389,30 +387,54 @@ def digital_arquivos(*caminhos: Path) -> str:
     return h.hexdigest()[:16]
 
 
-def outline_sem_proibidas(md: str) -> str:
-    """O outline sem o corpo da seção PALAVRAS PROIBIDAS (a lista cresce durante a escrita, a cada veto)."""
-    fica, pulando = [], False
+def linhas_da_tese(md: str):
+    """Cada linha do 03-tese.md com a seção a que pertence: [(linha, chave, é o título da seção)].
+
+    O arquivo tem a tese e, no mesmo lugar, o outline. Dentro de TÓPICOS POR BLOCO, um título mais fundo que o
+    da seção é um grupo de tópicos ("### 04 Oferta"), e não o começo de outra seção.
+    """
+    out, atual, nivel = [], None, 0
     for linha in md.splitlines():
         mh = RE_H.match(linha)
-        if mh:
-            chave = classifica(titulo_norm(mh.group(2)), SEC_OUTLINE)
+        if mh and not (atual == "topicos" and len(mh.group(1)) > nivel):
+            chave = classifica(titulo_norm(mh.group(2)), SEC_ARQ_TESE)
             if chave:
-                pulando = (chave == "proibidas")
-                fica.append(linha.rstrip())
+                atual, nivel = chave, len(mh.group(1))
+                out.append((linha, atual, True))
                 continue
-        if not pulando:
-            fica.append(linha.rstrip())
-    return "\n".join(fica).strip()
+        out.append((linha, atual, False))
+    return out
+
+
+def secoes_da_tese(md: str) -> dict:
+    """chave -> corpo, para as seções da tese e do outline que mora no mesmo arquivo."""
+    out = {}
+    for linha, chave, titulo in linhas_da_tese(md):
+        if chave is None:
+            continue
+        out.setdefault(chave, "")
+        if not titulo:
+            out[chave] += linha + "\n"
+    return out
+
+
+def tese_sem_proibidas(md: str) -> str:
+    """A tese sem o corpo da seção PALAVRAS PROIBIDAS (a lista cresce durante a escrita, a cada veto)."""
+    return "\n".join(l.rstrip() for l, chave, titulo in linhas_da_tese(md) if titulo or chave != "proibidas").strip()
 
 
 def digital_de(chave: str, arqs) -> str:
     """Impressão do que foi aprovado.
 
-    Outline: a lista de PALAVRAS PROIBIDAS fica de fora, para um veto no meio da escrita não desfazer a aprovação.
+    Tese: a lista de PALAVRAS PROIBIDAS (no outline) fica de fora, para um veto no meio da escrita não desfazer
+    a aprovação.
     Bloco e lead: vale o roteiro (a fala e as indicações de gravação). Mexer só nas Notas não desfaz a aprovação.
     """
-    if chave == "outline":
-        return hashlib.sha256(outline_sem_proibidas(le(arqs[0])).encode("utf-8")).hexdigest()[:16]
+    if chave == "tese":
+        h = hashlib.sha256(tese_sem_proibidas(le(arqs[0])).encode("utf-8"))
+        for c in arqs[1:]:
+            h.update(b"\0" + (c.read_bytes() if c.exists() else b""))
+        return h.hexdigest()[:16]
     if chave.startswith(("bloco:", "lead:")):
         return hashlib.sha256(texto_do_bloco(le(arqs[0])).encode("utf-8")).hexdigest()[:16]
     return digital_arquivos(*arqs)
@@ -786,7 +808,7 @@ SEC_MERCADO = [
 ]
 MERCADO_OBRIG = ["estrutura", "sofisticacao", "mecanismos", "promessas", "persona", "decisoes"]
 
-# (chave, aliases, rótulo, tipo) — 'essencial' trava a escrita; 'dado' vira colchete se faltar
+# A tese de marketing: (chave, aliases, rótulo, tipo). 'essencial' trava a escrita; 'dado' não trava.
 SEC_TESE = [
     ("angulo", ["ANGULO DE MERCADO"], "ÂNGULO DE MERCADO", "essencial"),
     ("one_belief", ["ONE BELIEF", "ONE BELIEVE", "TESE DE MARKETING"], "ONE BELIEF", "essencial"),
@@ -797,15 +819,15 @@ SEC_TESE = [
     ("historia", ["HISTORIA DO EXPERT", "HISTORIA"], "HISTÓRIA DO EXPERT", "essencial"),
     ("dores", ["DORES"], "DORES", "essencial"),
     ("desejos", ["DESEJOS"], "DESEJOS", "essencial"),
-    ("blocos", ["BLOCOS DA VSL"], "BLOCOS DA VSL (ORDEM)", "essencial"),
     ("entregaveis", ["ENTREGAVEIS"], "ENTREGÁVEIS", "dado"),
     ("oferta", ["OFERTA"], "OFERTA", "dado"),
     ("provas_sociais", ["PROVAS SOCIAIS"], "PROVAS SOCIAIS", "dado"),
 ]
 
+# O outline, que mora no mesmo arquivo da tese: (chave, aliases, rótulo)
 SEC_OUTLINE = [
     ("formato", ["FORMATO"], "FORMATO"),
-    ("sequencia", ["SEQUENCIA DE BLOCOS", "SEQUENCIA"], "SEQUÊNCIA DE BLOCOS"),
+    ("sequencia", ["BLOCOS DA VSL", "OUTLINE DA VSL", "SEQUENCIA DE BLOCOS", "SEQUENCIA"], "BLOCOS DA VSL"),
     ("topicos", ["TOPICOS POR BLOCO", "TOPICOS"], "TÓPICOS POR BLOCO"),
     ("mapa", ["MAPA DE ARGUMENTOS"], "MAPA DE ARGUMENTOS"),
     ("termos", ["TERMOS OFICIAIS"], "TERMOS OFICIAIS"),
@@ -813,6 +835,9 @@ SEC_OUTLINE = [
     ("teto", ["TETO DE ESTUDOS"], "TETO DE ESTUDOS"),
     ("pendencias", ["PENDENCIAS ACEITAS", "PENDENCIAS"], "PENDÊNCIAS ACEITAS"),
 ]
+
+# Todas as seções do 03-tese.md. O título "OUTLINE" só separa as duas partes do arquivo.
+SEC_ARQ_TESE = [x[:3] for x in SEC_TESE] + SEC_OUTLINE + [("divisor", ["OUTLINE"], "OUTLINE")]
 
 
 # --------------------------------------------------------------------------
@@ -831,8 +856,8 @@ def segundos_de(s: str):
 
 
 def le_outline(p: Path, ppm: float) -> dict:
-    md = le(p / ARQ_OUTLINE)
-    secs = divide_secoes(md, SEC_OUTLINE)
+    md = le(p / ARQ_TESE)
+    secs = secoes_da_tese(md)
     out = {"secs": secs, "blocos": [], "mapa": [], "termos": [], "proibidas": [], "teto": None, "existe": bool(md)}
     for tab in tabelas(secs.get("sequencia", "")):
         for linha in tab:
@@ -1393,7 +1418,7 @@ def cmd_novo(a):
     (p / DIR_BLOCOS / DIR_LEADS).mkdir(parents=True)
     campos = {"OFERTA": a.oferta.strip(), "DATA": hoje}
     for modelo, destino in (("mercado.md", ARQ_MERCADO), ("expert.md", ARQ_EXPERT), ("tese.md", ARQ_TESE),
-                            ("argumentos.md", ARQ_ARGS), ("outline.md", ARQ_OUTLINE)):
+                            ("argumentos.md", ARQ_ARGS)):
         copia_modelo(modelo, p / destino, campos)
     grava_manifesto(p, {"metodo": "vsl", "versao": 1, "oferta": a.oferta.strip(), "expert": a.expert or "",
                         "nicho": a.nicho or "", "criado": hoje, "ppm": PPM, "referencia": "",
@@ -1519,7 +1544,7 @@ def cmd_referencia(a):
           "dizer de quem é)." % (len(fontes) + semf, len(fontes), ", ".join(fontes) or "nenhuma", semf))
     print("São %d frase(s) citando estudo. A conta do script é uma pista: confira com `estudos %s` e com a seção "
           "PROVAS do raio-x." % (len(men), c["tag"].lower()))
-    print("O número que valer vira o teto no outline (seção TETO DE ESTUDOS). Pela conta do script: “Teto: %d”."
+    print("O número que valer vira o teto na tese (seção TETO DE ESTUDOS). Pela conta do script: “Teto: %d”."
           % (len(fontes) + semf))
 
 
@@ -1539,7 +1564,7 @@ def cmd_aprovar(a):
     elif item == "tese":
         chave, arqs = "tese", [p / ARQ_TESE, p / ARQ_ARGS]
     elif item == "outline":
-        chave, arqs = "outline", [p / ARQ_OUTLINE]
+        erro("o outline faz parte da tese. Use: aprovar tese")
     elif item == "final":
         chave, arqs = "final", [p / ARQ_FINAL]
     else:
@@ -1553,7 +1578,7 @@ def cmd_aprovar(a):
                 erro("não achei o %s %02d em %s" % (mm.group(1), n, p / DIR_BLOCOS))
             chave, arqs = "%s:%02d" % (mm.group(1), n), [alvo[0]["arquivo"]]
     if not chave:
-        erro("não entendi o que aprovar. Use: raio-x v1 | mercado | tese | outline | bloco 03 | lead 02 | final")
+        erro("não entendi o que aprovar. Use: raio-x v1 | mercado | tese | bloco 03 | lead 02 | final")
     if not all(x.exists() for x in arqs):
         erro("o arquivo ainda não existe: %s" % ", ".join(str(x) for x in arqs if not x.exists()))
     if a.desfazer:
@@ -1608,19 +1633,15 @@ def impede_aprovar(p: Path, m: dict, chave: str) -> list:
             motivos.append("VSL de referência não definida (rode: referencia vN)")
     elif chave == "tese":
         _, trava, _, _ = checa_tese(p, m)
-        motivos += trava
+        _, trava_o, _, _ = checa_outline(p, m)
+        motivos += trava + trava_o
         rb = confere_banco(p, m, fontes_concorrentes(p, m))
         if rb["tag_errada"] or rb["nao"]:
             motivos.append("banco de argumentos com %d citação(ões) que não batem (rode: citacoes banco)"
                            % (len(rb["tag_errada"]) + len(rb["nao"])))
-    elif chave == "outline":
-        _, trava, _, _ = checa_outline(p, m)
-        motivos += trava
+    elif chave.startswith(("bloco:", "lead:")):
         if estado_aprovacao(m, "tese", p / ARQ_TESE, p / ARQ_ARGS) != "aprovado":
             motivos.append("a tese não está aprovada (ou mudou depois de aprovada)")
-    elif chave.startswith(("bloco:", "lead:")):
-        if estado_aprovacao(m, "outline", p / ARQ_OUTLINE) != "aprovado":
-            motivos.append("o outline não está aprovado (ou mudou depois de aprovado)")
     elif chave == "final":
         ol = le_outline(p, m["ppm"])
         blocos, leads = le_blocos(p)
@@ -2090,7 +2111,7 @@ def cmd_estudos(a):
 
 def checa_tese(p: Path, m: dict):
     md = le(p / ARQ_TESE)
-    secs = divide_secoes(md, [(k, al, rot) for k, al, rot, _ in SEC_TESE])
+    secs = secoes_da_tese(md)
     linhas, trava, dados = [], [], []
     for k, _, rot, tipo in SEC_TESE:
         est = preenchida(secs.get(k, ""))
@@ -2104,7 +2125,7 @@ def checa_tese(p: Path, m: dict):
             linhas.append(("FALTA", rot, "vazia" if est == "vazia" else "só tem colchete"))
             trava.append(rot)
         else:
-            linhas.append(("DADO", rot, "sem dado: o texto vai sair com colchetes neste ponto"))
+            linhas.append(("DADO", rot, "sem dado"))
             dados.append("%s: sem dado" % rot)
     pontos = secs.get("pontos", "")
     np_ = len(re.findall(r"(?m)^\s*(?:\*\*)?\d+\\?[.)]", tira_escapes(RE_COMENT.sub("", pontos))))
@@ -2132,24 +2153,24 @@ def checa_outline(p: Path, m: dict):
     ol = le_outline(p, m["ppm"])
     trava, avisos, linhas = [], [], []
     if not ol["existe"]:
-        return [("FALTA", ARQ_OUTLINE, "arquivo não existe")], [ARQ_OUTLINE], [], ol
+        return [("FALTA", ARQ_TESE, "arquivo não existe")], [ARQ_TESE], [], ol
     est = preenchida(ol["secs"].get("formato", ""), 15)
     linhas.append(("OK" if est == "ok" else "FALTA", "FORMATO", ""))
     if est != "ok":
         trava.append("FORMATO")
     nb = len(ol["blocos"])
     if nb < 4:
-        linhas.append(("FALTA", "SEQUÊNCIA DE BLOCOS", "%d bloco(s) na tabela" % nb))
-        trava.append("SEQUÊNCIA DE BLOCOS")
+        linhas.append(("FALTA", "BLOCOS DA VSL", "%d bloco(s) na tabela" % nb))
+        trava.append("BLOCOS DA VSL (tabela com número, bloco, função e minutagem)")
     else:
         sem_alvo = [b["num"] for b in ol["blocos"] if b["palavras"] is None]
         quebrado = [b["num"] for b in ol["blocos"] if "." in b["num"]]
         total = sum(b["palavras"] or 0 for b in ol["blocos"])
-        linhas.append(("OK", "SEQUÊNCIA DE BLOCOS", "%d blocos · %s palavras · ~%s" % (nb, milhar(total), dur(total, m["ppm"]))))
+        linhas.append(("OK", "BLOCOS DA VSL", "%d blocos · %s palavras · ~%s" % (nb, milhar(total), dur(total, m["ppm"]))))
         if sem_alvo:
-            trava.append("SEQUÊNCIA: bloco(s) sem minutagem nem palavras: %s" % ", ".join(sem_alvo))
+            trava.append("BLOCOS DA VSL: bloco(s) sem minutagem nem palavras: %s" % ", ".join(sem_alvo))
         if quebrado:
-            trava.append("SEQUÊNCIA: use numeração simples (01, 02, 03…), sem %s" % ", ".join(quebrado))
+            trava.append("BLOCOS DA VSL: use numeração simples (01, 02, 03…), sem %s" % ", ".join(quebrado))
     top = RE_COMENT.sub("", ol["secs"].get("topicos", ""))
     com_topico = set(int(x) for x in re.findall(r"(?m)^#{2,6}\s+\D{0,12}?(\d+)", top))
     faltam_top = [b["num"] for b in ol["blocos"] if "." not in b["num"] and int(b["num"]) not in com_topico]
@@ -2171,14 +2192,14 @@ def checa_outline(p: Path, m: dict):
         if sem_casa:
             trava.append("MAPA: sem bloco em “Mora em”: %s" % ", ".join(corta(s, 30) for s in sem_casa[:8]))
         if casa_ruim:
-            trava.append("MAPA: “Mora em” aponta para bloco que não existe na sequência: %s" % ", ".join(corta(s, 30) for s in casa_ruim[:8]))
+            trava.append("MAPA: “Mora em” aponta para bloco que não existe em BLOCOS DA VSL: %s" % ", ".join(corta(s, 30) for s in casa_ruim[:8]))
         if duas:
             trava.append("MAPA: argumento morando em mais de um bloco (cada um mora em UM): %s" % ", ".join(corta(s, 30) for s in duas[:8]))
         if sem_chave:
             avisos.append("MAPA: %d argumento(s) sem palavras-chave — o script não consegue vigiar repetição deles: %s"
                           % (len(sem_chave), ", ".join(corta(s, 24) for s in sem_chave[:6])))
         # todo ponto lógico da tese tem casa?
-        tese = divide_secoes(le(p / ARQ_TESE), [(k, al, rot) for k, al, rot, _ in SEC_TESE]).get("pontos", "")
+        tese = ol["secs"].get("pontos", "")
         npl = [int(x) for x in re.findall(r"(?m)^\s*(?:\*\*)?(\d+)\\?[.)]", tira_escapes(RE_COMENT.sub("", tese)))]
         cobertos = set()
         for x in ol["mapa"]:
@@ -2191,54 +2212,42 @@ def checa_outline(p: Path, m: dict):
         avisos.append("TERMOS OFICIAIS vazio: defina ao menos o nome do mecanismo, do produto e das fases.")
     if ol["teto"] is None:
         avisos.append("TETO DE ESTUDOS sem número. Regra: no máximo o que a VSL de referência usa "
-                      "(rode: vsl.py referencia <vN>).")
-    if estado_aprovacao(m, "tese", p / ARQ_TESE, p / ARQ_ARGS) != "aprovado":
-        avisos.append("A tese ainda não está aprovada (ou mudou depois de aprovada).")
+                      "(rode: vsl.py referencia).")
     return linhas, trava, avisos, ol
 
 
 def cmd_checklist(a):
     p = acha_projeto(a.projeto)
     m = le_manifesto(p)
-    qual = norm(a.qual or "tese")
-    if qual == "tese":
-        linhas, trava, dados, extras = checa_tese(p, m)
-        print("CHECKLIST DA TESE — %s\n" % ARQ_TESE)
-        for st, rot, obs in linhas:
-            print("  %-6s %-28s %s" % (st, rot, obs))
-        print()
-        for e in extras:
-            print("  · " + e)
-        if dados:
-            print("\n  DADOS QUE FALTAM (peça ao expert; se seguir sem eles, viram [COLCHETES] no texto):")
-            for d in dados:
-                print("    - " + d)
-        if trava:
-            print("\n  RESULTADO: NÃO SEGUE para o outline. Falta: %s." % "; ".join(trava))
-            sys.exit(1)
-        est = estado_aprovacao(m, "tese", p / ARQ_TESE, p / ARQ_ARGS)
-        print("\n  RESULTADO: tese completa%s" % (
-            " e aprovada." if est == "aprovado" else
-            ", mas mudou depois de aprovada. Mostre ao usuário o que mudou e peça a aprovação de novo." if est == "alterado"
-            else ". Mostre ao usuário e só registre `aprovar tese` quando ele aprovar."))
-        return
-    if qual == "outline":
-        linhas, trava, avisos, ol = checa_outline(p, m)
-        print("CHECKLIST DO OUTLINE — %s\n" % ARQ_OUTLINE)
-        for st, rot, obs in linhas:
-            print("  %-6s %-28s %s" % (st, rot, obs))
-        for av in avisos:
-            print("  AVISO  " + av)
-        if trava:
-            print("\n  RESULTADO: NÃO ESCREVA nenhum bloco ainda. Falta: %s." % "; ".join(trava))
-            sys.exit(1)
-        est = estado_aprovacao(m, "outline", p / ARQ_OUTLINE)
-        print("\n  RESULTADO: outline completo%s" % (
-            " e aprovado. Pode escrever." if est == "aprovado" else
-            ", mas mudou depois de aprovado. Mostre ao usuário o que mudou e peça a aprovação de novo." if est == "alterado"
-            else ". Mostre ao usuário e só registre `aprovar outline` quando ele aprovar."))
-        return
-    erro("use: checklist tese  ou  checklist outline")
+    if norm(a.qual or "tese") not in ("tese", "outline"):
+        erro("use: checklist tese")
+    linhas, trava, dados, extras = checa_tese(p, m)
+    linhas_o, trava_o, avisos, ol = checa_outline(p, m)
+    print("CHECKLIST DA TESE — %s\n" % ARQ_TESE)
+    print("  A TESE")
+    for st, rot, obs in linhas:
+        print("  %-6s %-28s %s" % (st, rot, obs))
+    print("\n  O OUTLINE (no mesmo arquivo)")
+    for st, rot, obs in linhas_o:
+        print("  %-6s %-28s %s" % (st, rot, obs))
+    for av in avisos:
+        print("  AVISO  " + av)
+    print()
+    for e in extras:
+        print("  · " + e)
+    if dados:
+        print("\n  DADOS EM ABERTO:")
+        for d in dados:
+            print("    - " + d)
+    trava = trava + trava_o
+    if trava:
+        print("\n  RESULTADO: NÃO ESCREVA nenhum bloco ainda. Falta: %s." % "; ".join(trava))
+        sys.exit(1)
+    est = estado_aprovacao(m, "tese", p / ARQ_TESE, p / ARQ_ARGS)
+    print("\n  RESULTADO: tese completa%s" % (
+        " e aprovada. Pode escrever." if est == "aprovado" else
+        ", mas mudou depois de aprovada. Mostre ao usuário o que mudou e peça a aprovação de novo." if est == "alterado"
+        else ". Mostre ao usuário e só registre `aprovar tese` quando ele aprovar."))
 
 
 # --------------------------------------------------------------------------
@@ -2246,22 +2255,12 @@ def cmd_checklist(a):
 # --------------------------------------------------------------------------
 
 def numeros_das_fontes(p: Path, m: dict):
-    """Todos os números que existem na tese, no banco, no expert e no outline."""
-    chaves, valores = set(), set()
-    for arq in (ARQ_TESE, ARQ_ARGS, ARQ_EXPERT, ARQ_OUTLINE):
+    """As chaves dos números que existem na tese (com o outline), no banco e no material do expert."""
+    chaves = set()
+    for arq in (ARQ_TESE, ARQ_ARGS, ARQ_EXPERT):
         for val, unidade, _, _ in numeros(RE_COMENT.sub("", le(p / arq))):
             chaves.add(chave_num(val, unidade))
-            valores.add(round(val, 2))
-    return chaves, valores
-
-
-def numero_fora(val, unidade, chaves, valores) -> bool:
-    k = chave_num(val, unidade)
-    if k[1] is None:
-        if val <= 12 and abs(val - round(val)) < 1e-9:
-            return False  # "fase 1", "bônus 2", "pergunta número 3": numeração, não dado
-        return k[0] not in valores
-    return k not in chaves
+    return chaves
 
 
 def analisa(p: Path, m: dict, alvo=None, lead=None):
@@ -2360,7 +2359,7 @@ def analisa(p: Path, m: dict, alvo=None, lead=None):
             L.append("- **%s:** %s" % (rot(b), " · ".join("[%s]" % d for d in dados_)))
         if cena:
             L.append("- %s, indicação de gravação (não é pendência): %s" % (rot(b), " · ".join("[%s]" % c for c in cena[:6])))
-    L.append(("\n%d dado(s) faltando. Cada um precisa vir do expert antes de gravar." % npend) if npend
+    L.append(("\n%d dado(s) em aberto." % npend) if npend
              else "Nenhum dado pendente.")
     L.append("")
 
@@ -2389,35 +2388,15 @@ def analisa(p: Path, m: dict, alvo=None, lead=None):
                  "O outline ainda não tem termos oficiais nem palavras proibidas.")
     L.append("")
 
-    # 4. números
+    # 4. números: o mesmo dado dito de dois jeitos
     L.append("## 4. Números\n")
-    chaves, valores = numeros_das_fontes(p, m)
-    fora, ordem_fora = {}, []
+    chaves = numeros_das_fontes(p, m)
     por_unidade = defaultdict(lambda: defaultdict(set))
     nums_foco = set(b["num"] for b in foco)
     for b in vistos:
-        for val, unidade, pos, _ in numeros(b["texto"]):
+        for val, unidade, _, _ in numeros(b["texto"]):
             if unidade in UNID_FORTE:
                 por_unidade[unidade][round(val, 2)].add(b["num"])
-            if b["num"] not in nums_foco or not numero_fora(val, unidade, chaves, valores):
-                continue
-            nome_ = fmt_num(val, unidade)
-            if nome_ not in fora:
-                bruto = tira_escapes(b["texto"])
-                fora[nome_] = {"blocos": [], "ctx": corta(bruto[max(0, pos - 50): pos + 60], 110)}
-                ordem_fora.append(nome_)
-            if b["num"] not in fora[nome_]["blocos"]:
-                fora[nome_]["blocos"].append(b["num"])
-    if fora:
-        L.append("**Números que não estão na tese, no banco de argumentos, no expert nem no outline** "
-                 "(se é dado real, registre na fonte; se não é, troque por colchete):\n")
-        for nome_ in ordem_fora:
-            it = fora[nome_]
-            L.append("- ATENÇÃO **%s** (bloco %s) → “…%s…”" % (nome_, ", ".join("%02d" % x for x in it["blocos"]), it["ctx"]))
-            cont["número sem fonte"] += 1
-        L.append("")
-    else:
-        L.append("Todo número do texto existe em alguma fonte do projeto.\n")
     cadeias = []
     for u, vs in sorted(por_unidade.items()):
         vals, atual = sorted(vs), []
@@ -2439,6 +2418,8 @@ def analisa(p: Path, m: dict, alvo=None, lead=None):
             L.append("- " + " · ".join("%s (bloco %s)" % (fmt_num(v, u), ", ".join("%02d" % x for x in sorted(por_unidade[u][v])))
                                        for v in c))
         L.append("")
+    else:
+        L.append("Nenhum valor parecido dito de dois jeitos.\n")
 
     # 5. repetição
     L.append("## 5. Repetição entre blocos\n")
@@ -2607,9 +2588,9 @@ def cmd_bloco(a):
              % (int(a.num), p / DIR_BLOCOS, int(a.num)))
     L, atencao, ver, resumo = analisa(p, m, alvo=int(a.num))
     print("CONFERÊNCIA DO BLOCO %02d\n" % int(a.num))
-    if estado_aprovacao(m, "outline", p / ARQ_OUTLINE) != "aprovado":
-        print("AVISO: o outline não está aprovado (ou mudou depois de aprovado). Bloco escrito sem outline aprovado "
-              "é retrabalho.\n")
+    if estado_aprovacao(m, "tese", p / ARQ_TESE, p / ARQ_ARGS) != "aprovado":
+        print("AVISO: a tese não está aprovada (ou mudou depois de aprovada). Bloco escrito sem a tese e o outline "
+              "aprovados é retrabalho.\n")
     print("\n".join(L))
     print("RESULTADO: " + resumo)
     if atencao:
@@ -2626,7 +2607,7 @@ def cmd_pendencias(a):
     p = acha_projeto(a.projeto)
     m = le_manifesto(p)
     total = 0
-    alvos = [(ARQ_EXPERT, le(p / ARQ_EXPERT)), (ARQ_TESE, le(p / ARQ_TESE)), (ARQ_OUTLINE, le(p / ARQ_OUTLINE))]
+    alvos = [(ARQ_EXPERT, le(p / ARQ_EXPERT)), (ARQ_TESE, le(p / ARQ_TESE))]
     blocos, leads = le_blocos(p)
     alvos += [("%s/%s" % (DIR_BLOCOS, b["arquivo"].name), b["texto"]) for b in blocos]
     alvos += [("%s/%s/%s" % (DIR_BLOCOS, DIR_LEADS, b["arquivo"].name), b["texto"]) for b in leads]
@@ -2818,15 +2799,15 @@ def cmd_status(a):
         ref = [c for c in m["concorrentes"] if c["tag"] == m["referencia"]]
         if ref:
             print("     VSL de referência: %s %s (os blocos dela: `referencia`)" % (ref[0]["tag"], ref[0]["nome"]))
-    # 03
+    # 03 (a tese, com o outline dentro dela)
     _, trava, dados, _ = checa_tese(p, m)
-    etapa("03", "Tese", "tese", [p / ARQ_TESE, p / ARQ_ARGS], not trava,
-          "falta: " + "; ".join(trava), "vsl-tese", "a tese de marketing (%s + %s)" % (ARQ_TESE, ARQ_ARGS))
-    # 04
     _, trava_o, _, ol = checa_outline(p, m)
-    outline_ok = etapa("04", "Outline", "outline", [p / ARQ_OUTLINE], not trava_o,
-                       "falta: " + "; ".join(trava_o), "vsl-outline", "o outline (%s)" % ARQ_OUTLINE)
-    # 05
+    trava = trava + trava_o
+    falta_txt = "; ".join(trava[:6]) + (" e mais %d" % (len(trava) - 6) if len(trava) > 6 else "")
+    tese_ok = etapa("03", "Tese", "tese", [p / ARQ_TESE, p / ARQ_ARGS], not trava,
+                    "falta: " + falta_txt, "vsl-tese",
+                    "a tese de marketing, com o outline (%s + %s)" % (ARQ_TESE, ARQ_ARGS))
+    # 04
     blocos, leads = le_blocos(p)
     previstos = [b for b in ol["blocos"] if "." not in b["num"]]
     escritos = dict((b["num"], b) for b in blocos)
@@ -2844,17 +2825,17 @@ def cmd_status(a):
         elif prox_bloco is None:
             prox_bloco = (n, b["nome"])
     if not previstos:
-        print("#05 Escrita      —        depende do outline")
+        print("#04 Escrita      —        depende da tese")
     else:
         det = "%d/%d blocos aprovados" % (n_ap, len(previstos))
         if leads:
             det += " · %d lead(s) alternativa(s)" % len(leads)
-        print("#05 Escrita      %-8s %s" % ("ok" if n_ap == len(previstos) else "%d/%d" % (n_ap, len(previstos)), det))
+        print("#04 Escrita      %-8s %s" % ("ok" if n_ap == len(previstos) else "%d/%d" % (n_ap, len(previstos)), det))
         for n, nome in alterados:
             print("     bloco %02d %-22s ALTERADO depois de aprovado" % (n, corta(nome, 22)))
         for n, nome in esperando:
             print("     bloco %02d %-22s escrito, aguardando aprovação do usuário" % (n, corta(nome, 22)))
-        if outline_ok:
+        if tese_ok:
             if alterados:
                 proximo.append("bloco(s) %s: o texto mudou depois de aprovado. Mostre ao usuário a frase antiga e a nova "
                                "e peça a aprovação de novo." % ", ".join("%02d" % n for n, _ in alterados))
@@ -2862,14 +2843,14 @@ def cmd_status(a):
                 proximo.append("o bloco %02d (%s) está escrito e espera a revisão do usuário." % esperando[0])
             elif prox_bloco:
                 proximo.append("escrever o bloco %02d (%s) — skill vsl-escrita. Um bloco por mensagem." % prox_bloco)
-    # 06
+    # 05
     final = p / ARQ_FINAL
     if final.exists():
         velho = any(b["arquivo"].stat().st_mtime > final.stat().st_mtime for b in blocos)
-        print("#06 Revisão      %-8s %s%s" % ("ok" if estado_aprovacao(m, "final", final) == "aprovado" else "pronto",
+        print("#05 Revisão      %-8s %s%s" % ("ok" if estado_aprovacao(m, "final", final) == "aprovado" else "pronto",
                                               ARQ_FINAL, " · DESATUALIZADO: um bloco mudou depois" if velho else ""))
     else:
-        print("#06 Revisão      —        %s ainda não foi gerado" % ARQ_FINAL)
+        print("#05 Revisão      —        %s ainda não foi gerado" % ARQ_FINAL)
         if previstos and n_ap == len(previstos):
             proximo.append("rodar a revisão final e juntar o roteiro — skill vsl-revisao.")
     pend = sum(1 for b in blocos for c, t, _ in colchetes(b["texto"]) if t in ("falta", "campo"))
@@ -2891,7 +2872,7 @@ vsl.py — Método VSL
     concorrente ARQUIVO --substituir vN                     troca a transcrição de um concorrente já cadastrado
     status                                                  onde o projeto está e qual o próximo passo
     integridade                                             confere se o texto das transcrições continua original
-    aprovar ITEM [--desfazer] [--mesmo-assim]               raio-x v1 | mercado | tese | outline | bloco 03 | lead 02 | final
+    aprovar ITEM [--desfazer] [--mesmo-assim]               raio-x v1 | mercado | tese | bloco 03 | lead 02 | final
                                                             (só aprova o que passa na conferência da etapa)
 
   #01 RAIO-X
@@ -2906,22 +2887,19 @@ vsl.py — Método VSL
     referencia                                              mostra a VSL de referência e onde fica cada bloco dela
     referencia vN                                           define a VSL de referência (minutagem e teto de estudos)
 
-  #03 TESE
+  #03 TESE (com o outline no mesmo arquivo)
     citacoes banco                                          confere as frases e as tags (V1, V2…) do banco de argumentos
-    checklist tese                                          trava: a tese está completa?
+    checklist tese                                          trava: a tese e o outline estão completos? dá para escrever?
 
-  #04 OUTLINE
-    checklist outline                                       trava: dá para começar a escrever?
-
-  #05 ESCRITA
+  #04 ESCRITA
     bloco NN                                                confere um bloco: minutagem, colchetes, termos, números, repetição
                                                             (ATENÇÃO = corrigir ou explicar · VER = ler e decidir)
     pendencias                                              tudo que ficou entre [COLCHETES]
     estudos roteiro                                         estudos citados no roteiro contra o teto
 
-  #06 REVISÃO
-    revisar [--lead N]                                      relatório completo em 06-revisao.md
-    juntar [--lead N]                                       gera 06-vsl-final.md
+  #05 REVISÃO
+    revisar [--lead N]                                      relatório completo em 05-revisao.md
+    juntar [--lead N]                                       gera 05-vsl-final.md
 
   OUTROS
     contar ARQUIVO... [--alvo N] [--bloco]                  palavras e minutagem de qualquer arquivo

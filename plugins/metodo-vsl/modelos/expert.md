@@ -24,7 +24,7 @@ O que ninguém respondeu fica assim: [FALTA: preço cheio do programa]
 
 ### 8. Quais as provas sociais?
 
-<!-- Depoimento real, com nome, número e prazo. Print, vídeo, quantos alunos, quantos atendimentos. -->
+<!-- Depoimentos, com nome, número e prazo. Print, vídeo, quantos alunos, quantos atendimentos. -->
 
 ## BRIEF
 
@@ -32,7 +32,7 @@ O que ninguém respondeu fica assim: [FALTA: preço cheio do programa]
 
 ### 2. Qual a oferta do produto?
 
-<!-- Preço cheio, preço da oferta, parcelas, garantia (quantos dias), plataforma, como é o acesso, motivo real do desconto. -->
+<!-- Preço cheio, preço da oferta, parcelas, garantia (quantos dias), plataforma, como é o acesso, motivo do desconto. -->
 
 ### 3. Quais os bônus do produto?
 

@@ -102,7 +102,7 @@ Quando ele responder, registre a referência:
 vsl.py referencia v2
 ```
 
-Com o `v2` depois, o comando registra a referência. Depois disso, `vsl.py referencia` sozinho só mostra qual é. O script responde com a conta de estudos dessa VSL: as fontes que ela nomeia mais as vezes em que cita estudo sem dizer de quem é. É uma pista: confira com a seção PROVAS do raio-x dela. O número que valer vai ser o teto de estudos do nosso roteiro (regra 10). Escreva as três decisões na seção DECISÕES.
+Com o `v2` depois, o comando registra a referência. Depois disso, `vsl.py referencia` sozinho só mostra qual é. O script responde com a conta de estudos dessa VSL: as fontes que ela nomeia mais as vezes em que cita estudo sem dizer de quem é. É uma pista: confira com a seção PROVAS do raio-x dela. O número que valer vai ser o teto de estudos do nosso roteiro (regra 9). Escreva as três decisões na seção DECISÕES.
 
 ### 8. Aprovação
 

@@ -39,10 +39,10 @@ echo ""
 echo "ARQUIVOS DO METODO"
 
 N=0
-for s in vsl vsl-raio-x vsl-mercado vsl-tese vsl-outline vsl-escrita vsl-revisao; do
+for s in vsl vsl-raio-x vsl-mercado vsl-tese vsl-escrita vsl-revisao; do
   [ -f "$PLUGIN/skills/$s/SKILL.md" ] && N=$((N+1))
 done
-if [ "$N" -eq 7 ]; then ok "Skills" "7 de 7"; else falta "Skills" "$N de 7: a pasta esta incompleta, baixe de novo"; fi
+if [ "$N" -eq 6 ]; then ok "Skills" "6 de 6"; else falta "Skills" "$N de 6: a pasta esta incompleta, baixe de novo"; fi
 
 if [ -n "$PY" ] && "$PY" "$PLUGIN/scripts/vsl.py" ajuda >/dev/null 2>&1; then
   ok "Script vsl.py" "respondendo"
@@ -57,10 +57,10 @@ else
 fi
 
 M=0
-for f in raio-x mercado expert tese argumentos outline bloco; do
+for f in raio-x mercado expert tese argumentos bloco; do
   [ -f "$PLUGIN/modelos/$f.md" ] && M=$((M+1))
 done
-if [ "$M" -eq 7 ]; then ok "Modelos" "7 de 7"; else falta "Modelos" "$M de 7: a pasta esta incompleta"; fi
+if [ "$M" -eq 6 ]; then ok "Modelos" "6 de 6"; else falta "Modelos" "$M de 6: a pasta esta incompleta"; fi
 
 if [ -f "$PLUGIN/referencias/regras.md" ] && [ -f "$PLUGIN/referencias/exemplos/raio-x-exemplo.md" ] \
    && [ -f "$PLUGIN/referencias/exemplos/tese-exemplo.md" ]; then

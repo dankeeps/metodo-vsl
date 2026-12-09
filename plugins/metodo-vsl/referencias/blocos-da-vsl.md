@@ -1,6 +1,6 @@
 # Os blocos de uma VSL e o que mora em cada um
 
-Serve para duas coisas: reconhecer os blocos na VSL de um concorrente (etapa #01) e decidir a casa de cada argumento na nossa (etapa #04).
+Serve para duas coisas: reconhecer os blocos na VSL de um concorrente (etapa #01) e decidir a casa de cada argumento na nossa (etapa #03, no outline da tese).
 
 A ordem muda de VSL para VSL. Nem toda VSL tem todos os blocos. Quando um bloco não existe, diga que não existe em vez de forçar.
 
