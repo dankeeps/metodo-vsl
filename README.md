@@ -4,6 +4,8 @@ O **Método VSL** do Keeps para Claude Code: sete skills, um script de conferên
 
 O método leva uma VSL do zero ao roteiro final em etapas: raio-x de cada concorrente, análise de mercado, tese de marketing, outline, escrita bloco a bloco e revisão. Tudo fica em arquivos `.md` numa pasta do projeto, e um script cuida do que é mecânico: marcar os blocos sem reescrever a transcrição, conferir citações, travar a escrita enquanto não houver outline e apontar o que se repete entre os blocos.
 
+A página que apresenta o método, com as etapas, as travas do script e o link de cada skill, está em `docs/index.html`.
+
 ## Instalação (para os alunos)
 
 Baixe esta pasta (botão **Code → Download ZIP** aqui no GitHub, ou `git clone https://github.com/dankeeps/metodo-vsl`), abra o Claude Code nela e escreva:

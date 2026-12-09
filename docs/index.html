@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método VSL</title>
+<meta name="claude:search" content="Página que explica o Método VSL, um plugin de skills para Claude Code que leva um vídeo de vendas do raio-x dos concorrentes ao roteiro final em sete etapas. Mostra as etapas, o que o script trava, as dez regras, a pasta do projeto, o link de cada skill no GitHub e como instalar. Página de produto escura, com vidro e luz azul, em português.">
+<meta name="description" content="Método VSL: sete skills para Claude Code que levam um vídeo de vendas do raio-x dos concorrentes ao roteiro final, com um script que confere cada etapa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M18 20l14 26 14-26' fill='none' stroke='%235b9dff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  /* Plano: página de produto num mundo visual só — preto, vidro e luz azul-gelo (o azul dos títulos do documento do método).
+     Layout: herói com o trilho das sete etapas → a base → explorador de etapas → travas em grade → regras → o que deixou de repetir → pasta → skills → instalar. */
+  --bg:#000;
+  --ink:#f5f5f7;
+  --muted:#a1a1a6;
+  --dim:#86868b;
+  --line:rgba(255,255,255,.12);
+  --blue:#5b9dff;
+  --blue-solid:#1d6bf3;
+  --ice:#c6ecff;
+  --amber:#ffb454;
+  --green:#6fe3a1;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 var(--display);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+code,pre{font-family:var(--mono);letter-spacing:0}
+.wrap{width:min(1120px,100% - 44px);margin-inline:auto}
+.eyebrow{margin:0 0 14px;color:var(--blue);font-weight:600;font-size:clamp(17px,1.9vw,21px);letter-spacing:-.015em}
+h1,h2,h3{text-wrap:balance}
+h2{margin:0;font-size:clamp(34px,5.8vw,68px);line-height:1.05;font-weight:700;letter-spacing:-.035em}
+.sub{margin:22px 0 0;max-width:36em;font-size:clamp(19px,2vw,22px);line-height:1.4;color:var(--muted);letter-spacing:-.016em}
+.sub strong{color:var(--ink);font-weight:600}
+section{padding:clamp(72px,11vw,150px) 0}
+.sec-head{max-width:880px;margin-bottom:clamp(36px,5vw,64px)}
+.glass{position:relative;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid var(--line);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(91,157,255,.16),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.glass:hover::before{opacity:1}
+.glass>*{position:relative}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:980px;background:var(--blue-solid);color:#fff;font-weight:500;font-size:17px;border:0;cursor:pointer}
+.btn:hover{background:#3d84fb;text-decoration:none}
+.btn.sm{min-height:32px;padding:0 14px;font-size:13px}
+.more{font-size:17px}
+.more::after{content:" ›"}
+
+/* barra do topo */
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px 2px rgba(91,157,255,.8)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--muted);font-size:13px}
+.nav ul a:hover{color:var(--ink);text-decoration:none}
+
+/* herói */
+.hero{position:relative;overflow:clip;text-align:center;padding:clamp(64px,10vw,128px) 0 clamp(48px,7vw,88px)}
+.aurora{position:absolute;inset:-18% -12% 24%;pointer-events:none;background:radial-gradient(38% 48% at 28% 36%,rgba(91,157,255,.42),transparent 70%),radial-gradient(34% 44% at 74% 26%,rgba(198,236,255,.2),transparent 70%),radial-gradient(46% 40% at 52% 78%,rgba(64,86,255,.22),transparent 72%);filter:blur(46px);animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(3%,-3%,0) scale(1.08)}}
+.hero>.wrap{position:relative}
+h1{margin:0;font-size:clamp(40px,9.4vw,112px);line-height:1.02;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{background:linear-gradient(180deg,#fff 0%,#fff 46%,#a9c6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+.lead{margin:26px auto 0;max-width:34em;font-size:clamp(19px,2.2vw,24px);line-height:1.38;color:var(--muted);letter-spacing:-.018em;text-wrap:pretty}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:center;align-items:center;margin-top:34px}
+
+/* o trilho: sete etapas, um portão entre cada uma */
+.rail{--T:14s;list-style:none;margin:clamp(56px,8vw,92px) auto 0;padding:0 0 40px;display:flex;justify-content:space-between;align-items:flex-start;position:relative;max-width:980px}
+.rail::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3) 6%,rgba(255,255,255,.3) 94%,transparent)}
+.rail::after{content:"";position:absolute;left:22px;right:22px;top:20.5px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blue) 70%,#fff) no-repeat -140px 0/140px 100%;filter:drop-shadow(0 0 8px rgba(91,157,255,.95));animation:beam var(--T) linear infinite}
+@keyframes beam{0%{background-position:-140px 0;opacity:1}85.7%{background-position:100% 0;opacity:1}90%,100%{background-position:100% 0;opacity:0}}
+.st{position:relative;flex:none;width:44px}
+.st a{display:block;color:var(--muted)}
+.st a:hover{text-decoration:none;color:var(--ink)}
+.num{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#06070b;font:500 13px var(--mono);color:var(--muted);animation:lit var(--T) linear infinite;animation-delay:calc(var(--i)*2s)}
+.st a:hover .num{border-color:var(--ice);color:#fff}
+@keyframes lit{0%,8%{border-color:var(--ice);color:#fff;box-shadow:0 0 0 1px rgba(198,236,255,.55),0 0 30px 5px rgba(91,157,255,.7)}24%,100%{border-color:rgba(255,255,255,.3);color:var(--muted);box-shadow:none}}
+.nm{position:absolute;top:58px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px}
+.gate{flex:none;width:2px;height:14px;margin-top:15px;border-radius:2px;background:rgba(255,255,255,.34);position:relative;z-index:1;animation:pass var(--T) linear infinite;animation-delay:calc(var(--i)*2s + 1s)}
+@keyframes pass{0%,10%{background:var(--green);box-shadow:0 0 14px 2px rgba(111,227,161,.8);transform:scaleY(1.5)}26%,100%{background:rgba(255,255,255,.34);box-shadow:none;transform:none}}
+.rail-note{margin:6px auto 0;max-width:40em;font-size:14px;color:var(--dim)}
+.rail-note b{color:var(--green);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:clamp(40px,6vw,72px) auto 0;max-width:900px;padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column-reverse;gap:2px}
+.stats dt{font-size:14px;color:var(--muted)}
+.stats dd{margin:0;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* a base */
+.base{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:start}
+.belief{margin:30px 0 0;padding-left:20px;border-left:2px solid var(--blue);font-size:clamp(19px,2vw,23px);line-height:1.35;letter-spacing:-.02em}
+.belief cite{display:block;margin-top:10px;font-size:14px;font-style:normal;color:var(--dim)}
+.split{margin:38px 0 0}
+.split .bar{display:flex;height:12px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.08)}
+.split .bar i{display:block}
+.split .bar .a{width:80%;background:linear-gradient(90deg,rgba(198,236,255,.35),rgba(198,236,255,.75))}
+.split .bar .b{width:20%;background:var(--blue-solid);box-shadow:0 0 24px rgba(91,157,255,.9)}
+.split dl{display:flex;margin:12px 0 0;gap:12px}
+.split dl div:first-child{width:80%}
+.split dt{font-size:22px;font-weight:650;letter-spacing:-.03em}
+.split dd{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.35}
+.five{padding:clamp(26px,3.4vw,40px)}
+.five h3{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.025em;font-weight:650}
+.five ol{list-style:none;margin:22px 0 0;padding:0;counter-reset:f}
+.five li{counter-increment:f;display:grid;grid-template-columns:2.2em 1fr;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);font-size:18px;line-height:1.35}
+.five li::before{content:counter(f);font:500 14px var(--mono);color:var(--blue);padding-top:3px}
+.note{margin:28px 0 0;max-width:34em;color:var(--muted)}
+
+/* explorador de etapas */
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px;margin:0 -4px 20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:980px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 15px var(--display);letter-spacing:-.01em;cursor:pointer}
+.tabs button b{font:500 12px var(--mono);color:var(--dim)}
+.tabs button:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+.tabs button[aria-selected="true"] b{color:#48484d}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);padding:clamp(26px,4.4vw,60px);margin-bottom:18px}
+.js .stage{margin-bottom:0}
+.stage[hidden]{display:none}
+.ghost{position:absolute!important;right:.02em;top:-.16em;font:700 clamp(150px,26vw,330px)/1 var(--mono);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);pointer-events:none;-webkit-user-select:none;user-select:none}
+.skill{margin:0 0 10px;font:500 13px var(--mono);color:var(--dim)}
+.stage h3{margin:0;font-size:clamp(30px,4.4vw,54px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.what{margin:18px 0 0;max-width:31em;font-size:clamp(17px,1.7vw,20px);line-height:1.45;color:var(--muted)}
+.ask-label{margin:30px 0 10px;font-size:13px;color:var(--dim)}
+.ask{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ask li{padding:9px 16px;border-radius:18px 18px 18px 5px;background:rgba(91,157,255,.14);border:1px solid rgba(91,157,255,.3);color:var(--ice);font-size:15px;line-height:1.35}
+.facts{margin:0;display:grid;gap:12px;align-content:start}
+.facts div{padding:18px 20px;border-radius:18px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+.facts dt{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:6px 0 0;font-size:16px;line-height:1.4}
+.facts .lock dt{color:var(--amber)}
+.facts .lock dt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:2px;background:var(--amber);vertical-align:1px}
+.facts code{display:block;font-size:13px;line-height:1.7;color:var(--ice);overflow-x:auto;white-space:nowrap}
+
+/* travas */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,36px)}
+.card h3{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.028em;font-weight:650}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
+.card p code,.rules code,.sub code,.tree-text code{font-size:.88em;color:var(--ice);background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.term{margin:auto 0 0;border-radius:16px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.term figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);font:500 12px var(--mono);color:var(--dim)}
+.term pre{margin:0;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.62;color:#d6d6db}
+.term b{color:#fff;font-weight:600}
+.term .w{color:var(--amber)}.term .g{color:var(--green)}.term .c{color:var(--dim)}
+.pill{flex:none;font:600 11px var(--display);font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:980px}
+.pill.ok{color:var(--green);background:rgba(111,227,161,.13)}
+.pill.warn{color:var(--amber);background:rgba(255,180,84,.14)}
+.pair{display:flex;align-items:center;gap:14px;margin-top:auto;font:600 clamp(22px,2.4vw,30px) var(--mono);letter-spacing:-.04em}
+.pair span{padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+.pair em{font-style:normal;color:var(--amber)}
+.cap{display:flex;gap:6px;margin-top:auto}
+.cap i{flex:1;height:34px;border-radius:8px;background:rgba(198,236,255,.75)}
+.cap i.off{background:transparent;border:1px dashed rgba(255,180,84,.7)}
+.cap-note{font-size:13px!important;color:var(--dim)!important}
+.example{margin:22px 0 0;font-size:13px;color:var(--dim)}
+
+/* regras */
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 clamp(28px,5vw,72px);counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 10px;padding:24px 0;border-top:1px solid var(--line)}
+.rules li::before{content:counter(r,decimal-leading-zero);font:500 15px var(--mono);color:var(--blue);padding-top:4px}
+.rules h3{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
+.rules p{grid-column:2;margin:0;color:var(--muted);font-size:16px;line-height:1.45}
+
+/* o que deixou de repetir */
+.fixes{list-style:none;margin:0;padding:0;counter-reset:x}
+.fixes li{counter-increment:x;display:grid;grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr);gap:8px clamp(16px,3vw,40px);padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.fixes li::before{content:counter(x);font:500 14px var(--mono);color:var(--dim)}
+.fixes .was{color:var(--muted)}
+.fixes .now{color:var(--ink)}
+.fixes .head{padding:0 0 12px;border-top:0;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;counter-increment:none}
+.fixes .head::before{content:""}
+.fixes .head .was{color:var(--dim)}
+.fixes .head .now{color:var(--blue)}
+
+/* pasta do projeto */
+.folder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tree{padding:clamp(20px,3vw,34px)}
+.tree pre{margin:0;overflow-x:auto;font-size:13.5px;line-height:1.75;color:#e4e4e8}
+.tree .c{color:var(--dim)}
+.tree .hl{color:var(--ice)}
+.tree-text p{color:var(--muted);margin:18px 0 0;max-width:30em}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+a.sk{display:flex;flex-direction:column;gap:10px;min-height:196px;padding:24px;color:var(--ink);transition:border-color .25s,transform .25s}
+a.sk:hover{text-decoration:none;border-color:rgba(91,157,255,.6);transform:translateY(-3px)}
+.sk .tag{font:500 12px var(--mono);color:var(--blue)}
+.sk h3{margin:0;font:600 20px var(--mono);letter-spacing:-.03em}
+.sk p{margin:0;color:var(--muted);font-size:15px;line-height:1.4}
+.sk .go{margin-top:auto;padding-top:8px;color:var(--blue);font-size:14px}
+.sk.wide{grid-column:span 2}
+.also{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0 0;padding:0;list-style:none}
+.also li{font-size:16px}
+
+/* instalar */
+.install{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.way{display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3.4vw,40px)}
+.way .k{margin:0;font:500 13px var(--mono);color:var(--blue)}
+.way h3{margin:0;font-size:clamp(24px,2.8vw,34px);line-height:1.1;letter-spacing:-.03em;font-weight:650}
+.way ol{margin:0;padding-left:1.25em;color:var(--muted);display:grid;gap:8px}
+.way ol strong{color:var(--ink);font-weight:600}
+.way p{margin:0;color:var(--muted)}
+.copy{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px 10px 10px 16px;border-radius:16px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.13)}
+.copy code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5;color:var(--ice);padding:6px 0}
+.copy .say{flex:1;min-width:0;font-size:16px;line-height:1.4;color:var(--ice)}
+.copy button{flex:none}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 0;padding:0;list-style:none}
+.need li{padding:22px 24px;border-radius:22px;border:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.45}
+.need strong{display:block;margin-bottom:4px;color:var(--ink);font-size:17px;font-weight:600}
+.first{margin-top:18px;padding:clamp(24px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px clamp(24px,4vw,56px);align-items:center}
+.first h3{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.028em;font-weight:650}
+.first p{margin:8px 0 0;color:var(--muted);font-size:16px}
+.first .copy{margin-top:0}
+
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+/* entrada das seções: só deslocamento, o conteúdo nunca fica invisível */
+.motion .reveal{transform:translateY(28px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.motion .reveal.in{transform:none}
+
+@media (max-width:900px){
+  .base,.folder,.stage,.first{grid-template-columns:minmax(0,1fr)}
+  .bento,.install,.need{grid-template-columns:minmax(0,1fr)}
+  .s2,.s3,.s4,.sk.wide{grid-column:auto}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .fixes li{grid-template-columns:2.2em minmax(0,1fr)}
+  .fixes .now{grid-column:2}
+  .fixes .head{display:none}
+  .fixes .was::before{content:"No flow: ";color:var(--dim)}
+  .fixes .now::before{content:"No método: ";color:var(--blue)}
+}
+@media (max-width:760px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .nm{display:none}
+  .rail{padding-bottom:8px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+}
+@media (max-width:520px){
+  .skills{grid-template-columns:minmax(0,1fr)}
+  a.sk{min-height:0}
+  .rail{--s:36px}
+  .st,.num{width:36px}
+  .num{height:36px;font-size:12px}
+  .rail::before{top:18px;left:18px;right:18px}
+  .rail::after{top:16.5px;left:18px;right:18px}
+  .gate{margin-top:11px}
+  .split dl{flex-direction:column}
+  .split dl div:first-child{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .aurora,.num,.gate{animation:none}
+  .rail::after{animation:none;opacity:0}
+  a.sk{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Seções da página">
+  <div class="wrap">
+    <a class="brand" href="#topo"><i aria-hidden="true"></i>Método VSL</a>
+    <ul>
+      <li><a href="#etapas">Etapas</a></li>
+      <li><a href="#travas">Travas</a></li>
+      <li><a href="#regras">Regras</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+    </ul>
+    <a class="btn sm" href="https://github.com/dankeeps/metodo-vsl">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Método VSL · plugin para Claude Code</p>
+    <h1>Copy é montada,<br>não escrita.</h1>
+    <p class="lead">Sete etapas levam um vídeo de vendas do <strong>raio-x dos concorrentes</strong> ao <strong>roteiro final</strong>. A IA escreve, um script confere, e nada avança sem a sua aprovação.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/dankeeps/metodo-vsl">Abrir as skills no GitHub</a>
+      <a class="more" href="#instalar">Como instalar</a>
+    </div>
+
+    <ol class="rail" aria-label="As sete etapas, em ordem">
+      <li class="st" style="--i:0"><a href="#etapa-00"><span class="num">00</span><span class="nm">Preparação</span></a></li>
+      <li class="gate" style="--i:0" role="presentation"></li>
+      <li class="st" style="--i:1"><a href="#etapa-01"><span class="num">01</span><span class="nm">Raio-X</span></a></li>
+      <li class="gate" style="--i:1" role="presentation"></li>
+      <li class="st" style="--i:2"><a href="#etapa-02"><span class="num">02</span><span class="nm">Mercado</span></a></li>
+      <li class="gate" style="--i:2" role="presentation"></li>
+      <li class="st" style="--i:3"><a href="#etapa-03"><span class="num">03</span><span class="nm">Tese</span></a></li>
+      <li class="gate" style="--i:3" role="presentation"></li>
+      <li class="st" style="--i:4"><a href="#etapa-04"><span class="num">04</span><span class="nm">Outline</span></a></li>
+      <li class="gate" style="--i:4" role="presentation"></li>
+      <li class="st" style="--i:5"><a href="#etapa-05"><span class="num">05</span><span class="nm">Escrita</span></a></li>
+      <li class="gate" style="--i:5" role="presentation"></li>
+      <li class="st" style="--i:6"><a href="#etapa-06"><span class="num">06</span><span class="nm">Revisão</span></a></li>
+    </ol>
+    <p class="rail-note">Entre uma etapa e a seguinte existe um portão. Ele só abre com a conferência do script e com o seu <b>aprovado</b>.</p>
+
+    <dl class="stats">
+      <div><dt>etapas</dt><dd>7</dd></div>
+      <div><dt>skills</dt><dd>7</dd></div>
+      <div><dt>regras</dt><dd>10</dd></div>
+      <div><dt>dependências para instalar</dt><dd>0</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+
+<section id="base">
+  <div class="wrap base">
+    <div class="reveal">
+      <p class="eyebrow">A base</p>
+      <h2>Mais de 80% da copy já existe.</h2>
+      <p class="sub">As dores, os desejos, as crenças, as promessas e as provas estão nas VSLs que rodam no mercado e no que o expert conta. Os 20% que faltam estão no <strong>One Belief</strong>.</p>
+      <blockquote class="belief">“Esta nova oportunidade é a chave para satisfazer seu desejo e só é alcançável através do meu novo mecanismo.”<cite>A forma do One Belief</cite></blockquote>
+      <div class="split">
+        <div class="bar" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+        <dl>
+          <div><dt>80%</dt><dd>Recolher o que já existe: raio-x de cada concorrente e análise de mercado.</dd></div>
+          <div><dt>20%</dt><dd>Decidir o que é só seu: a tese.</dd></div>
+        </dl>
+      </div>
+      <p class="note">Daí sai a ordem das etapas. Primeiro recolher, depois decidir, depois planejar no outline e só então escrever.</p>
+    </div>
+    <div class="glass five reveal">
+      <h3>Uma VSL vende quando faz cinco coisas, nesta ordem</h3>
+      <ol>
+        <li>Fala de uma dor ou de um desejo urgente.</li>
+        <li>Aponta o inimigo.</li>
+        <li>Aponta a solução.</li>
+        <li>Faz tudo isso de um jeito acreditável.</li>
+        <li>Leva à decisão de compra.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="etapas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">As etapas</p>
+      <h2>Sete etapas. Um portão entre cada uma.</h2>
+      <p class="sub">Cada etapa tem uma skill, um arquivo que sai dela e uma condição para avançar. Você pede em linguagem natural e a IA roda o script.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Etapas do método">
+      <button type="button" role="tab" id="tab-00" aria-controls="etapa-00" aria-selected="true"><b>00</b>Preparação</button>
+      <button type="button" role="tab" id="tab-01" aria-controls="etapa-01" aria-selected="false"><b>01</b>Raio-X</button>
+      <button type="button" role="tab" id="tab-02" aria-controls="etapa-02" aria-selected="false"><b>02</b>Análise de mercado</button>
+      <button type="button" role="tab" id="tab-03" aria-controls="etapa-03" aria-selected="false"><b>03</b>Tese de marketing</button>
+      <button type="button" role="tab" id="tab-04" aria-controls="etapa-04" aria-selected="false"><b>04</b>Outline</button>
+      <button type="button" role="tab" id="tab-05" aria-controls="etapa-05" aria-selected="false"><b>05</b>Escrita</button>
+      <button type="button" role="tab" id="tab-06" aria-controls="etapa-06" aria-selected="false"><b>06</b>Revisão</button>
+    </div>
+
+    <div class="stages">
+      <article class="stage glass" id="etapa-00" role="tabpanel" aria-labelledby="tab-00">
+        <span class="ghost" aria-hidden="true">00</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl/SKILL.md">vsl</a></p>
+          <h3>Preparação</h3>
+          <p class="what">Cria a pasta do projeto e cadastra a transcrição de cada concorrente. A partir daí, o texto das transcrições é só leitura.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Começa uma VSL para a oferta X”</li><li>“Cadastra esta transcrição como concorrente”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd>A pasta do projeto e a transcrição de cada concorrente</dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>Cada VSL está cadastrada com o nome do concorrente</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py novo "Oferta" --expert "Nome"</code><code>vsl.py concorrente transcricao.md --nome "Concorrente"</code></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage glass" id="etapa-01" role="tabpanel" aria-labelledby="tab-01">
+        <span class="ghost" aria-hidden="true">01</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-raio-x/SKILL.md">vsl-raio-x</a></p>
+          <h3>Raio-X</h3>
+          <p class="what">Um raio-x por concorrente, um de cada vez: ângulo, sofisticação, blocos com minutagem, mecanismos, pontos lógicos, provas, entregáveis, one belief, promessas e persona. Os blocos são marcados na transcrição sem reescrever o texto.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Faz o raio-x da V1”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd><code>raio-x.md</code>Um por concorrente</dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>As citações batem com a transcrição e você aprovou</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py blocos v1 --marcar</code><code>vsl.py citacoes v1</code></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage glass" id="etapa-02" role="tabpanel" aria-labelledby="tab-02">
+        <span class="ghost" aria-hidden="true">02</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-mercado/SKILL.md">vsl-mercado</a></p>
+          <h3>Análise de mercado</h3>
+          <p class="what">As VSLs lado a lado: estrutura, mecanismos, promessas, provas e persona. Aqui você escolhe a VSL de referência, que dá a estrutura, a minutagem e o teto de estudos da sua.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Compara as VSLs”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd><code>02-mercado.md</code></dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>A VSL de referência foi escolhida e você aprovou</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py comparar</code><code>vsl.py referencia v2</code></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage glass" id="etapa-03" role="tabpanel" aria-labelledby="tab-03">
+        <span class="ghost" aria-hidden="true">03</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-tese/SKILL.md">vsl-tese</a></p>
+          <h3>Tese de marketing</h3>
+          <p class="what">A entrevista do expert e o brief vêm primeiro. Depois a tese, seção por seção, com opções antes de cada decisão, e o banco de argumentos com a origem de cada um.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Vamos montar a tese”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd><code>03-expert.md</code><code>03-tese.md</code><code>03-argumentos.md</code></dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>O checklist da tese passa e você aprovou</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py checklist tese</code><code>vsl.py citacoes banco</code></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage glass" id="etapa-04" role="tabpanel" aria-labelledby="tab-04">
+        <span class="ghost" aria-hidden="true">04</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-outline/SKILL.md">vsl-outline</a></p>
+          <h3>Outline</h3>
+          <p class="what">A planta do roteiro: formato, sequência de blocos com minutagem, tópicos de cada bloco, mapa de argumentos, termos oficiais, palavras proibidas e teto de estudos.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Monta o outline”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd><code>04-outline.md</code></dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>O checklist do outline passa e você aprovou</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py checklist outline</code></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage glass" id="etapa-05" role="tabpanel" aria-labelledby="tab-05">
+        <span class="ghost" aria-hidden="true">05</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-escrita/SKILL.md">vsl-escrita</a></p>
+          <h3>Escrita</h3>
+          <p class="what">Um bloco por mensagem, com notas, e espera pela sua revisão. Cada bloco é conferido antes de ser mostrado: minutagem, números, termos, palavras proibidas e repetição.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Escreve a lead”</li><li>“Próximo bloco”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd><code>05-blocos/</code>Um arquivo por bloco</dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>Cada bloco foi aprovado, um por mensagem</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py bloco 03</code><code>vsl.py aprovar bloco 03</code></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage glass" id="etapa-06" role="tabpanel" aria-labelledby="tab-06">
+        <span class="ghost" aria-hidden="true">06</span>
+        <div>
+          <p class="skill">skill <a href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-revisao/SKILL.md">vsl-revisao</a></p>
+          <h3>Revisão</h3>
+          <p class="what">O roteiro lido inteiro, na ordem. A repetição que não aparece bloco a bloco aparece aqui. Você decide os cortes e o script junta o roteiro final.</p>
+          <p class="ask-label">Peça assim</p>
+          <ul class="ask"><li>“Revisa a VSL”</li><li>“Junta o roteiro”</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>O que sai</dt><dd><code>06-revisao.md</code><code>06-vsl-final.md</code></dd></div>
+          <div class="lock"><dt>Só avança quando</dt><dd>Todos os blocos estão aprovados e não sobrou dado entre colchetes</dd></div>
+          <div><dt>O script</dt><dd><code>vsl.py revisar</code><code>vsl.py juntar</code></dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="travas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">O script</p>
+      <h2>O que é mecânico, o script trava.</h2>
+      <p class="sub">A IA escreve bem e confere mal. Por isso a conferência saiu do prompt e virou código: um script em Python que roda no seu computador e devolve um resultado que não depende de boa vontade.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card glass s4 reveal">
+        <h3>A transcrição não se reescreve.</h3>
+        <p>Dividir uma VSL em blocos é inserir marcadores. O script só marca com a frase literal, confere que o texto continuou idêntico e guarda uma cópia intocada do cadastro. Se alguém tentar editar a transcrição, o plugin bloqueia.</p>
+        <figure class="term">
+          <figcaption><span>vsl.py blocos v1 --marcar</span><em class="pill ok">passou</em></figcaption>
+<pre><code><span class="g">Blocos marcados</span> em …/transcricao.md (90 marcadores).
+<b>Texto conferido: idêntico ao original.</b>
+
+| # | Bloco            | Palavras | Duração | Começa em |
+| 1 | LEAD             |      486 |    3:14 |      0:00 |
+| 2 | BACKGROUND STORY |       91 |    0:36 |      3:14 |
+| 3 | EMOTIONAL STORY  |      297 |    1:59 |      3:51 |</code></pre>
+        </figure>
+      </article>
+
+      <article class="card glass s2 reveal">
+        <h3>Entre aspas, só frase que existe.</h3>
+        <p>Cada trecho entre aspas do raio-x é procurado na transcrição daquele concorrente. O que não existe trava. O que veio de outra VSL é apontado como contaminação.</p>
+        <figure class="term">
+          <figcaption><span>vsl.py citacoes v1</span><em class="pill ok">passou</em></figcaption>
+<pre><code>218 conferidas · 216 exatas
+0 não encontradas
+0 de outra VSL · 2 avisos
+
+<span class="g">RESULTADO: OK.</span></code></pre>
+        </figure>
+      </article>
+
+      <article class="card glass s3 reveal">
+        <h3>Nada é escrito sem outline.</h3>
+        <p>Enquanto faltar formato, sequência, tópicos ou mapa de argumentos, a resposta do script é uma só.</p>
+        <figure class="term">
+          <figcaption><span>vsl.py checklist outline</span><em class="pill warn">travou</em></figcaption>
+<pre><code>  <span class="w">FALTA</span>  FORMATO
+  <span class="w">FALTA</span>  SEQUÊNCIA DE BLOCOS   0 bloco(s) na tabela
+  <span class="w">FALTA</span>  MAPA DE ARGUMENTOS    vazio
+
+<b>RESULTADO: NÃO ESCREVA nenhum bloco ainda.</b></code></pre>
+        </figure>
+      </article>
+
+      <article class="card glass s3 reveal">
+        <h3>Cada argumento mora em um bloco.</h3>
+        <p><code>ATENÇÃO</code> é para corrigir ou explicar. <code>VER</code> é a mesma ideia em dois blocos: você lê os dois trechos e decide se é repetição ou o lembrete que o mapa prevê.</p>
+        <figure class="term">
+          <figcaption><span>vsl.py bloco 02</span><em class="pill warn">2 atenções</em></figcaption>
+<pre><code>- <span class="w">ATENÇÃO</span> bloco 02: palavra proibida mesa
+- <span class="w">ATENÇÃO</span> PL2 deveria estar no bloco 02
+  e não aparece lá.
+- <span class="c">VER</span> bloco 01 × bloco 02: granola, integral, iogurte
+
+<b>RESULTADO: 2 ponto(s) de ATENÇÃO e 1 par(es) para VER.</b></code></pre>
+        </figure>
+      </article>
+
+      <article class="card glass s2 reveal">
+        <h3>Número do roteiro tem de estar na tese.</h3>
+        <p>O que não estiver na tese, no banco de argumentos ou no material do expert aparece no relatório. Valores parecidos na mesma unidade são listados juntos.</p>
+        <p class="pair" aria-label="20 anos num bloco, 21 anos em outro"><span>20 anos</span><em>≠</em><span>21 anos</span></p>
+      </article>
+
+      <article class="card glass s2 reveal">
+        <h3>Poucos estudos.</h3>
+        <p>O teto é o número de estudos que a VSL de referência usa. Analogia, lógica e a experiência do expert também provam.</p>
+        <div class="cap" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i></div>
+        <p class="cap-note">Teto de 4: o quinto estudo fica de fora.</p>
+      </article>
+
+      <article class="card glass s2 reveal">
+        <h3>A aprovação é sua.</h3>
+        <p><code>aprovar</code> só registra o que passa na conferência da etapa. Se um bloco muda depois de aprovado, a aprovação cai e o <code>status</code> avisa.</p>
+        <figure class="term">
+          <figcaption><span>vsl.py status</span><em class="pill warn">reaprovar</em></figcaption>
+<pre><code>#04 Outline  <span class="g">ok</span>   aprovado
+#05 Escrita  3/4  blocos aprovados
+  bloco 04 Oferta
+  <span class="w">ALTERADO depois de aprovado</span></code></pre>
+        </figure>
+      </article>
+    </div>
+    <p class="example">As saídas acima são do script rodando em projetos de teste.</p>
+  </div>
+</section>
+
+<section id="regras">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">As regras</p>
+      <h2>Dez regras que valem em todas as etapas.</h2>
+    </div>
+    <ol class="rules reveal">
+      <li><h3>Tudo vive em arquivo .md, na pasta do projeto</h3><p>A conversa é só a conversa. O que vale é o que está no arquivo.</p></li>
+      <li><h3>Transcrição não se reescreve</h3><p>Dividir uma VSL em blocos é inserir marcadores, e não escrever o texto de novo.</p></li>
+      <li><h3>Só entra o que está na fonte</h3><p>No raio-x, só o que está na transcrição daquele concorrente. Uma VSL por vez.</p></li>
+      <li><h3>Responda como briefing</h3><p>A informação, e não a narração da informação. Nada de “a VSL diz que”.</p></li>
+      <li><h3>Faça só o que foi pedido</h3><p>Pergunta é pergunta. Se você perguntou se a estrutura está boa, a resposta é essa.</p></li>
+      <li><h3>Opções antes de decisão</h3><p>Mecanismo, nome, promessa, formato, ângulo da lead: opções com o raciocínio de cada uma. Quem escolhe é você.</p></li>
+      <li><h3>Estrutura antes do texto</h3><p>Nenhum bloco é escrito antes de o outline estar aprovado.</p></li>
+      <li><h3>Um bloco por mensagem</h3><p>Escreveu um bloco, parou. O próximo só vem depois da sua revisão.</p></li>
+      <li><h3>Cada argumento mora em um bloco só</h3><p>Nos outros, no máximo um lembrete de uma ou duas frases.</p></li>
+      <li><h3>Poucos estudos</h3><p>VSL cheia de estudo é VSL chata. O teto é o que a VSL de referência usa.</p></li>
+    </ol>
+    <p class="example"><a class="more" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/referencias/regras.md">As dez regras, com o motivo de cada uma</a></p>
+  </div>
+</section>
+
+<section id="repeticao">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Por que essa ordem</p>
+      <h2>Oito coisas que o método deixou de repetir.</h2>
+      <p class="sub">Feito em chat, no flow, o processo perguntava a mesma coisa duas vezes e o roteiro saía repetindo argumento. Os oito pontos apareceram num projeto real.</p>
+    </div>
+    <ol class="fixes reveal">
+      <li class="head" aria-hidden="true"><span class="was">No flow</span><span class="now">No método</span></li>
+      <li><span class="was">Mecanismo, nome e promessa decididos duas vezes.</span><span class="now">Decide-se uma vez, na tese, com opções. As etapas seguintes não reabrem a decisão.</span></li>
+      <li><span class="was">Persona pesquisada de novo na hora de escrever.</span><span class="now">A persona sai dos raio-x e é consolidada na análise de mercado.</span></li>
+      <li><span class="was">Dois documentos de munição, e a maior parte da pesquisa cortada.</span><span class="now">Um banco de argumentos só. Pesquisa nova só cobre o que está marcado como faltando, e só a pedido.</span></li>
+      <li><span class="was">O método explicado duas vezes dentro da VSL.</span><span class="now">O mapa de argumentos dá uma casa para cada argumento, e o script avisa quando ele aparece fora dela.</span></li>
+      <li><span class="was">O checklist vinha depois das decisões, e o roteiro saía cheio de colchetes.</span><span class="now">A entrevista do expert e o brief vêm antes de fechar a tese. O que faltar entra em pendências aceitas.</span></li>
+      <li><span class="was">Lead trocada no fim, adiantando o que o bloco seguinte repetia.</span><span class="now">Toda lead alternativa é conferida contra o corpo do roteiro.</span></li>
+      <li><span class="was">Palavra vetada que continuou nos blocos já aprovados.</span><span class="now">A conferência passa por todos os blocos, inclusive os aprovados.</span></li>
+      <li><span class="was">Número diferente do da tese.</span><span class="now">Todo número do roteiro é conferido contra a tese, o banco, o material do expert e o outline.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pasta">
+  <div class="wrap folder">
+    <div class="tree-text reveal">
+      <p class="eyebrow">A pasta do projeto</p>
+      <h2>Tudo em arquivo. Nada só na conversa.</h2>
+      <p>Cada etapa grava um arquivo <code>.md</code> na pasta do projeto. Você abre, lê e edita o que quiser, e uma conversa nova continua de onde a anterior parou.</p>
+      <p>Quem diz em que ponto o projeto está é o <code>vsl.py status</code>.</p>
+    </div>
+    <div class="glass tree reveal">
+<pre><code>VSL - &lt;oferta&gt; - &lt;data&gt;/
+├── projeto.json          <span class="c">etapas, aprovações, VSL de referência</span>
+├── <span class="hl">01-concorrentes/</span>
+│   └── v1-&lt;nome&gt;/
+│       ├── transcricao.md  <span class="c">o original, com os marcadores</span>
+│       └── raio-x.md
+├── <span class="hl">02-mercado.md</span>
+├── <span class="hl">03-expert.md</span>
+├── <span class="hl">03-tese.md</span>
+├── <span class="hl">03-argumentos.md</span>      <span class="c">banco, com a origem de cada um</span>
+├── <span class="hl">04-outline.md</span>
+├── <span class="hl">05-blocos/</span>            <span class="c">um arquivo por bloco e as leads</span>
+├── <span class="hl">06-revisao.md</span>
+└── <span class="hl">06-vsl-final.md</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">As skills</p>
+      <h2>Sete skills, uma por etapa.</h2>
+      <p class="sub">Cada link abre o arquivo da skill no GitHub. O texto que a IA segue está todo ali.</p>
+    </div>
+    <div class="skills reveal">
+      <a class="sk glass wide" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl/SKILL.md">
+        <span class="tag">#00 · porta de entrada</span><h3>vsl</h3>
+        <p>Cria o projeto, cadastra as transcrições e diz qual é o próximo passo. É por ela que tudo começa, e é ela que responde “onde está o projeto?”.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+      <a class="sk glass" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-raio-x/SKILL.md">
+        <span class="tag">#01</span><h3>vsl-raio-x</h3>
+        <p>Um raio-x por concorrente, com os blocos marcados e as citações conferidas.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+      <a class="sk glass" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-mercado/SKILL.md">
+        <span class="tag">#02</span><h3>vsl-mercado</h3>
+        <p>As VSLs lado a lado e a escolha da VSL de referência.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+      <a class="sk glass" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-tese/SKILL.md">
+        <span class="tag">#03</span><h3>vsl-tese</h3>
+        <p>Material do expert, tese com opções e banco de argumentos.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+      <a class="sk glass" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-outline/SKILL.md">
+        <span class="tag">#04</span><h3>vsl-outline</h3>
+        <p>Formato, sequência com minutagem, tópicos e mapa de argumentos.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+      <a class="sk glass" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-escrita/SKILL.md">
+        <span class="tag">#05</span><h3>vsl-escrita</h3>
+        <p>Um bloco por mensagem, conferido antes de ser mostrado.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+      <a class="sk glass" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/skills/vsl-revisao/SKILL.md">
+        <span class="tag">#06</span><h3>vsl-revisao</h3>
+        <p>Relatório de repetição, decisões de corte e roteiro final.</p>
+        <span class="go">Abrir a skill ›</span>
+      </a>
+    </div>
+    <ul class="also reveal">
+      <li><a class="more" href="https://github.com/dankeeps/metodo-vsl/blob/main/plugins/metodo-vsl/scripts/vsl.py">O script vsl.py</a></li>
+      <li><a class="more" href="https://github.com/dankeeps/metodo-vsl/tree/main/plugins/metodo-vsl/modelos">Os modelos de cada arquivo</a></li>
+      <li><a class="more" href="https://github.com/dankeeps/metodo-vsl/tree/main/plugins/metodo-vsl/referencias">As referências e os exemplos</a></li>
+      <li><a class="more" href="https://github.com/dankeeps/metodo-vsl">O repositório inteiro</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Instalar</p>
+      <h2>Quem instala é a IA.</h2>
+      <p class="sub">O método roda no Claude Code, no terminal ou no aplicativo. Ele trabalha com arquivos numa pasta do seu computador, por isso não funciona no claude.ai pelo navegador.</p>
+    </div>
+
+    <div class="install">
+      <article class="way glass reveal">
+        <p class="k">Jeito 1 · para quem está começando</p>
+        <h3>Peça para a IA instalar</h3>
+        <ol>
+          <li>No GitHub, clique em <strong>Code</strong> e depois em <strong>Download ZIP</strong>. Descompacte a pasta.</li>
+          <li>Abra o Claude Code nessa pasta.</li>
+          <li>Escreva a frase abaixo.</li>
+        </ol>
+        <div class="copy"><span class="say" id="frase-instalar">Leia o arquivo INSTALADOR.md, onde tem todas as instruções, e instale.</span><button class="btn sm" type="button" data-copy="frase-instalar">Copiar</button></div>
+      </article>
+
+      <article class="way glass reveal">
+        <p class="k">Jeito 2 · para quem já usa o Claude Code</p>
+        <h3>Direto do GitHub, no terminal</h3>
+        <p>Um comando registra o repositório e instala o plugin, sem baixar a pasta. Precisa do Claude Code 2.1.275 ou mais novo.</p>
+        <div class="copy"><code id="cmd-instalar">claude plugin install metodo-vsl --marketplace dankeeps/metodo-vsl</code><button class="btn sm" type="button" data-copy="cmd-instalar">Copiar</button></div>
+      </article>
+    </div>
+
+    <ul class="need reveal">
+      <li><strong>Claude Code</strong>No terminal ou no aplicativo.</li>
+      <li><strong>Python 3.9 ou mais novo</strong>O script usa só a biblioteca padrão. Não instala nada.</li>
+      <li><strong>As transcrições</strong>Uma por arquivo: .md, .txt, .srt ou .vtt. O plugin não baixa nem transcreve vídeo.</li>
+    </ul>
+
+    <div class="first glass reveal">
+      <div>
+        <h3>Depois de instalar, é só pedir.</h3>
+        <p>Em linguagem natural, na pasta onde você quer o projeto.</p>
+      </div>
+      <div class="copy"><span class="say" id="frase-comecar">Vamos começar uma VSL para o Protocolo X, da doutora Fulana.</span><button class="btn sm" type="button" data-copy="frase-comecar">Copiar</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Método VSL · Keeps</span>
+    <span><a href="https://github.com/dankeeps/metodo-vsl">github.com/dankeeps/metodo-vsl</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* explorador de etapas: sem script, as sete ficam empilhadas e visíveis */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var list = document.querySelector('.tabs');
+
+  function show(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    var t = tabs[i];
+    if (list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    }
+    if (focus) { t.focus({ preventScroll: true }); }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') { n = (i + 1) % tabs.length; }
+      else if (e.key === 'ArrowLeft') { n = (i + tabs.length - 1) % tabs.length; }
+      else if (e.key === 'Home') { n = 0; }
+      else if (e.key === 'End') { n = tabs.length - 1; }
+      if (n !== null) { e.preventDefault(); show(n, true); }
+    });
+  });
+
+  function fromHash(scroll) {
+    var m = /^#etapa-0([0-6])$/.exec(location.hash);
+    if (!m) { return false; }
+    show(parseInt(m[1], 10), false);
+    if (scroll) { document.getElementById('etapas').scrollIntoView(); }
+    return true;
+  }
+  if (!fromHash(true)) { show(0, false); }
+  window.addEventListener('hashchange', function () { fromHash(true); });
+
+  /* copiar */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      var text = el.textContent.trim();
+      var done = function (label) {
+        b.textContent = label;
+        setTimeout(function () { b.textContent = 'Copiar'; }, 2200);
+      };
+      var manual = function () {
+        var r = document.createRange();
+        r.selectNodeContents(el);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        done('Selecionado');
+      };
+      try {
+        navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, manual);
+      } catch (err) { manual(); }
+    });
+  });
+
+  /* luz que segue o cursor nos cartões de vidro */
+  Array.prototype.forEach.call(document.querySelectorAll('.glass'), function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* entrada das seções: só deslocamento */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    root.classList.add('motion');
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
