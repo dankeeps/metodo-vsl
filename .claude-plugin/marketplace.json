@@ -1,0 +1,25 @@
+{
+  "name": "keeps-vsl",
+  "description": "Método de criação de VSL em etapas para o mercado brasileiro de direct response",
+  "owner": {
+    "name": "Keeps",
+    "url": "https://github.com/dankeeps/metodo-vsl"
+  },
+  "plugins": [
+    {
+      "name": "metodo-vsl",
+      "source": "./plugins/metodo-vsl",
+      "description": "Método VSL: leva uma VSL do raio-x dos concorrentes ao roteiro final em etapas, com tudo em arquivos .md. Inclui um script que marca os blocos sem reescrever a transcrição, confere citações, trava a escrita sem outline e aponta repetição entre blocos",
+      "category": "copy",
+      "tags": [
+        "vsl",
+        "copywriting",
+        "direct-response",
+        "raio-x",
+        "tese-de-marketing",
+        "roteiro"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "metodo-vsl",
+  "description": "Método VSL: leva uma VSL do raio-x dos concorrentes ao roteiro final em etapas, com tudo em arquivos .md. Inclui um script que marca os blocos sem reescrever a transcrição, confere citações, trava a escrita sem outline e aponta repetição entre blocos",
+  "author": {
+    "name": "Keeps"
+  },
+  "keywords": [
+    "vsl",
+    "video de vendas",
+    "copywriting",
+    "direct response",
+    "raio-x",
+    "one pager",
+    "tese de marketing",
+    "roteiro"
+  ],
+  "license": "MIT"
+}

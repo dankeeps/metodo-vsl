@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+
+# projetos de VSL criados por engano dentro desta pasta (material de cliente não vai para o GitHub)
+VSL - */

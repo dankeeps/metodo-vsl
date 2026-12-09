@@ -1,0 +1,116 @@
+---
+name: vsl
+description: "Método VSL: leva uma VSL (vídeo de vendas) do zero ao roteiro final em etapas, com tudo salvo em arquivos .md: raio-x de cada concorrente, análise de mercado, tese de marketing, outline, escrita bloco a bloco e revisão. Esta é a porta de entrada: cria o projeto, cadastra as transcrições, mostra em que etapa o projeto está e chama a skill da etapa certa. Use quando pedirem para criar, planejar ou escrever uma VSL, começar um projeto de VSL, cadastrar a transcrição de um concorrente, ou perguntarem onde o projeto parou e qual o próximo passo. Não é para anúncio curto."
+---
+
+# Método VSL
+
+Copy é montada, não escrita. A maior parte do que uma VSL diz já existe: está nas VSLs que estão rodando no mercado e na cabeça do expert. O método junta essas peças em ordem, uma etapa por vez, e só escreve o roteiro depois que a estrutura está fechada.
+
+Esta skill é o maestro. Ela prepara o projeto e diz qual etapa vem agora. Cada etapa tem a própria skill.
+
+## As etapas
+
+| # | Etapa | Skill | O que sai | Só segue quando |
+|---|---|---|---|---|
+| 00 | Preparação | `vsl` (esta) | Pasta do projeto e transcrições cadastradas | Há pelo menos uma transcrição (o método pede 3) |
+| 01 | Raio-X | `vsl-raio-x` | `01-concorrentes/vN-nome/raio-x.md`, um por concorrente | Citações conferidas e raio-x aprovado |
+| 02 | Análise de mercado | `vsl-mercado` | `02-mercado.md` | Aprovada, com a VSL de referência escolhida |
+| 03 | Tese de marketing | `vsl-tese` | `03-expert.md`, `03-tese.md`, `03-argumentos.md` | `checklist tese` passa e a tese é aprovada |
+| 04 | Outline | `vsl-outline` | `04-outline.md` | `checklist outline` passa e o outline é aprovado |
+| 05 | Escrita | `vsl-escrita` | `05-blocos/NN-nome.md`, um por bloco | Cada bloco aprovado, um por vez |
+| 06 | Revisão | `vsl-revisao` | `06-revisao.md` e `06-vsl-final.md` | Roteiro final aprovado |
+
+## O script
+
+Tudo que é mecânico roda por um script só:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vsl.py" <comando>
+```
+
+Se `${CLAUDE_PLUGIN_ROOT}` não estiver definido, o script fica duas pastas acima desta skill: `<pasta desta skill>/../../scripts/vsl.py`. Daqui para baixo, `vsl.py <comando>` quer dizer o comando completo acima.
+
+O script acha o projeto sozinho quando roda dentro da pasta dele ou da pasta de cima. Se houver mais de um projeto, passe `-p "<pasta do projeto>"`.
+
+Se o comando `python3` não existir (acontece no Windows), use `python`. O script só precisa do Python 3.9 ou mais novo, sem nenhuma instalação.
+
+## Sempre comece assim
+
+1. Rode `vsl.py status`.
+2. Se não existe projeto, vá para a Preparação, logo abaixo.
+3. Se existe, leia o que o status devolveu. Ele mostra cada etapa e a linha `PRÓXIMO PASSO`.
+4. Leia as regras em `${CLAUDE_PLUGIN_ROOT}/referencias/regras.md` (ou `<pasta desta skill>/../../referencias/regras.md`).
+5. Se o usuário já pediu uma etapa ("faz o raio-x da V2"), abra a skill dela e siga. Se ele só perguntou onde o projeto está, responda em duas ou três linhas com a etapa atual e o próximo passo, e pare aí.
+
+Não pule etapa. Se o usuário pedir para escrever a lead sem tese nem outline, diga o que falta e quanto retrabalho isso costuma dar. Se ele quiser seguir mesmo assim, siga: a decisão é dele.
+
+## #00 — Preparação
+
+### 1. Criar o projeto
+
+Pergunte o nome da oferta e o nome do expert, se o usuário ainda não disse. Depois:
+
+```bash
+vsl.py novo "Nome da oferta" --expert "Nome do expert" --nicho "nicho"
+```
+
+Isso cria, dentro da pasta em que a sessão está aberta, a pasta `VSL - <oferta> - <data>` com os arquivos do método já no modelo. Não crie essa estrutura à mão.
+
+### 2. Cadastrar as transcrições
+
+O método trabalha com a transcrição das VSLs dos concorrentes, uma por arquivo (`.md`, `.txt`, `.srt` ou `.vtt`). O ideal são 3.
+
+```bash
+vsl.py concorrente "<arquivo da transcrição>" --nome "Nome do concorrente" --duracao 38:20
+```
+
+- `--duracao` é a duração real do vídeo. Com ela a minutagem de cada bloco sai certa. Sem ela o script estima a 150 palavras por minuto.
+- Cada concorrente ganha uma etiqueta (V1, V2, V3), uma pasta e um `raio-x.md` em branco.
+- A transcrição cadastrada vira leitura. O texto dela não se edita (regra 2).
+
+Se o usuário só tem o vídeo, ele precisa transcrever antes. Este plugin não transcreve.
+
+**Quais concorrentes escolher:** os que estão rodando de verdade. O critério do método é anúncio ativo há mais de 7 dias. Se o usuário pedir ajuda para escolher, pergunte quais ofertas ele já viu rodando no nicho; não invente concorrente.
+
+### 3. Mostrar onde está
+
+Rode `vsl.py status` de novo e diga ao usuário, em poucas linhas: quantas VSLs foram cadastradas, quantas palavras e minutos cada uma tem, e que o próximo passo é o raio-x da V1.
+
+## As regras, em uma linha cada
+
+1. Tudo vive em arquivo .md, na pasta do projeto.
+2. Transcrição não se reescreve: dividir em blocos é inserir marcadores, e quem marca é o script.
+3. Só entra o que está na fonte. O que falta vira `[COLCHETE]`. Nunca invente depoimento, número, credencial ou estudo.
+4. Responda como briefing. Nada de "a VSL diz que". Sem encher linguiça.
+5. Faça só o que foi pedido. Não avance etapa, não crie arquivo extra, não reescreva o aprovado.
+6. Opções antes de decisão. Quem escolhe mecanismo, nome e promessa é o usuário.
+7. Estrutura antes do texto. Nenhum bloco antes do outline aprovado.
+8. Um bloco por mensagem, terminando em "Aguardo sua revisão".
+9. Cada argumento mora em um bloco só.
+10. Poucos estudos: no máximo o que a VSL de referência usa.
+
+O texto completo, com o porquê de cada uma, está em `referencias/regras.md`.
+
+## Comandos
+
+```
+vsl.py ajuda
+```
+
+| Quando | Comando |
+|---|---|
+| Ver onde o projeto está | `status` |
+| Cadastrar ou trocar uma transcrição | `concorrente ARQ --nome "Nome"` · `concorrente ARQ --substituir vN` |
+| Conferir se nenhuma transcrição foi alterada | `integridade` |
+| Registrar uma aprovação dita pelo usuário | `aprovar raio-x v1` · `mercado` · `tese` · `outline` · `bloco 03` · `lead 02` · `final` |
+| Contar palavras e minutagem de qualquer arquivo | `contar ARQ --alvo N` |
+
+`aprovar` só registra o que passa na conferência da etapa. Se não passar, ele diz o que falta. Nunca registre aprovação que o usuário não deu com as próprias palavras nesta conversa.
+
+## Referências
+
+- `referencias/regras.md`: as 10 regras, com o motivo de cada uma.
+- `referencias/blocos-da-vsl.md`: como reconhecer cada bloco e o que mora em cada um.
+- `referencias/origem-do-metodo.md`: de onde veio cada etapa e o que o método deixou de repetir.
+- `referencias/exemplos/`: um raio-x e uma tese de marketing prontos, para ver o formato.

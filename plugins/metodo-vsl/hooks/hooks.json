@@ -1,0 +1,17 @@
+{
+  "description": "Método VSL: impede reescrever a transcrição de um concorrente. Dividir em blocos é inserir marcadores com o script.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guarda.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
