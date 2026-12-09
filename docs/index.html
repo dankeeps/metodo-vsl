@@ -4,49 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System VSL 2.0</title>
-<meta name="claude:search" content="Página de apresentação do System VSL 2.0, um método de criação de VSL (vídeo de vendas) em cinco fases para o Claude Code. Mostra as cinco fases em um carrossel de cartões que passa para o lado e o prompt de instalação, pronto para copiar. Visual limpo e discreto, em duas seções.">
+<meta name="claude:search" content="Página de apresentação do System VSL 2.0, um método de criação de VSL (vídeo de vendas) em cinco fases para o Claude Code. O topo é um painel escuro: um console digita a frase que ativa o método, 'vamos fazer uma VSL', a linha das cinco fases conta o tempo e um carrossel de cartões passa para o lado. Depois vem a instalação em três passos, com o prompt pronto para copiar.">
 <meta name="description" content="System VSL 2.0: o método de criação de VSL em cinco fases para o Claude Code. Raio-x, análise de mercado, tese de marketing, escrita e revisão.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1116'/%3E%3Cpath d='M18 21l14 24 14-24' fill='none' stroke='%23f4f6f9' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M18 21l14 24 14-24' fill='none' stroke='%236ea8ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
 :root{
-  /* Plano: página quieta, em duas seções, sem degradê e sem brilho. Neutros frios, puxados para o azul dos títulos
-     do documento do método; um azul só, usado no número da fase, no ponto ativo e no foco.
-     Layout: coluna central. Título → trilho das 5 fases (um cartão no centro, os vizinhos aparecendo dos lados) → botão.
-     Depois de uma linha fina, como instalar: uma frase e o prompt para copiar. */
-  --bg:#f4f6f9;
+  /* Plano: o topo é um palco escuro com cara de painel: grade fina, rótulos em mono, linhas de 1px e um azul só.
+     Sem degradê, sem brilho e sem vidro. O palco é escuro nos dois temas; a instalação segue o tema de quem abre.
+     Layout: faixa de estado → título à esquerda e console da frase à direita → linha das 5 fases →
+     carrossel em curva, com a mira no cartão do centro → botão. Depois, como instalar, em três passos numerados. */
+  --bg:#f3f5f8;
   --surface:#ffffff;
-  --ink:#0e1116;
-  --muted:#5b6473;
-  --line:#dde2e9;
-  --accent:#2a63d6;
+  --ink:#0c0f14;
+  --muted:#566070;
+  --line:#d9dee7;
+  --traco:#c2c9d5;
+  --accent:#1e5ad6;
+  --palco:#07090d;
+  --palco-alto:#0d1117;
+  --palco-tinta:#f1f4f8;
+  --palco-apagado:#8a94a6;
+  --palco-linha:#19202a;
+  --palco-traco:#2a3443;
+  --palco-grade:#10151d;
+  --palco-sinal:#6ea8ff;
   --display:"Geist",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",system-ui,sans-serif;
   --body:"Geist",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --card:min(400px,78vw);
-  --gap:16px;
+  --card:min(400px,80vw);
+  --gap:20px;
+  --pausa:3600ms;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0b0d11;
-    --surface:#14171d;
+    --bg:#0a0c10;
+    --surface:#11151b;
     --ink:#f1f3f6;
     --muted:#98a1b0;
-    --line:#252a35;
-    --accent:#86aaf5;
+    --line:#232934;
+    --traco:#333c4a;
+    --accent:#7fb0ff;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b0d11;
-  --surface:#14171d;
+  --bg:#0a0c10;
+  --surface:#11151b;
   --ink:#f1f3f6;
   --muted:#98a1b0;
-  --line:#252a35;
-  --accent:#86aaf5;
+  --line:#232934;
+  --traco:#333c4a;
+  --accent:#7fb0ff;
   color-scheme:dark;
 }
 
@@ -54,59 +66,195 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.miolo{width:min(1160px,100% - 40px);margin-inline:auto}
+.so-leitor{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
-/* ---------- 1. Título, fases e botão ---------- */
-.hero{padding:clamp(56px,11vh,116px) 0 clamp(64px,10vh,104px);text-align:center}
-h1{margin:0 20px;font-family:var(--display);font-weight:600;font-size:clamp(2.5rem,10.5vw,6rem);line-height:1;letter-spacing:-.045em;text-wrap:balance}
-h1 .versao{color:var(--muted);font-weight:500}
+/* O palco e as telas de comando são escuros nos dois temas: aqui os nomes de sempre passam a valer as cores do palco. */
+.hero,.tela{--bg:var(--palco);--surface:var(--palco-alto);--ink:var(--palco-tinta);--muted:var(--palco-apagado);--line:var(--palco-linha);--traco:var(--palco-traco);--accent:var(--palco-sinal);color:var(--ink);color-scheme:dark}
+.tela{background:var(--surface);border:1px solid var(--traco);border-radius:14px}
 
-.carrossel{margin-top:clamp(36px,6vh,60px);min-width:0}
-.trilho{position:relative;list-style:none;margin:0;padding:10px 0;display:flex;gap:var(--gap);min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+/* ---------- 1. O palco: título, frase, fases e botão ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line);padding-bottom:clamp(36px,6vh,64px)}
+.grade{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.grade .fina{color:var(--palco-grade)}
+.grade .marca{color:var(--palco-traco)}
+
+.barra{border-bottom:1px solid var(--line);background:var(--bg);font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.barra .miolo{display:flex;align-items:center;gap:24px;min-height:46px}
+.estado{margin:0;display:flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap}
+.pulso{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulso 2.4s ease-in-out infinite}
+.dados{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:22px;white-space:nowrap}
+.dados b{margin-right:.55em;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.atalho{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 11px;border:1px solid var(--traco);border-radius:7px;color:var(--ink);text-decoration:none;transition:border-color .2s ease,color .2s ease}
+.atalho:hover{border-color:var(--accent);color:var(--accent)}
+.atalho svg{width:11px;height:11px;display:block}
+
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"titulo console" "sub console";column-gap:clamp(28px,5vw,64px);row-gap:16px;align-items:end;padding-top:clamp(28px,5vh,56px)}
+h1{grid-area:titulo;margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,6.7vw,5.75rem);line-height:.95;letter-spacing:-.05em;white-space:nowrap}
+h1 .versao{color:var(--accent)}
+@supports (-webkit-text-stroke:1px #000){
+  h1 .versao{color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+}
+.sub{grid-area:sub;margin:0;max-width:31ch;color:var(--muted);font-size:clamp(1.0625rem,1.55vw,1.25rem);line-height:1.4;text-wrap:balance}
+
+.console{grid-area:console;min-width:0}
+.console-rotulo{margin:0 0 10px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.console-rotulo::after{content:"";flex:1;height:1px;background:var(--traco)}
+.comando{margin:0;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 12px 0 18px;font-family:var(--mono);font-size:1.0625rem;font-weight:500;line-height:1.2;color:var(--ink);white-space:nowrap}
+.sinal{flex:none;width:12px;height:12px;display:block;color:var(--accent)}
+.frase{min-width:0}
+.cursor{display:inline-block;width:.58em;height:1.15em;margin-left:3px;vertical-align:-.22em;background:var(--accent);animation:pisca 1.05s step-end infinite}
+.tecla{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:26px;border:1px solid var(--traco);border-radius:7px;color:var(--muted);transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.tecla svg{width:13px;height:13px;display:block}
+.tecla.apertada{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.leitura{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:10px 18px 12px;border-top:1px solid var(--line);transition:opacity .25s ease}
+.luz{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.leitura-fase{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leitura-conta{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+.leitura-log{grid-column:2 / -1;color:var(--muted);font-size:.875rem;line-height:1.4}
+.console.digitando .leitura{opacity:.45}
+.leitura.troca .leitura-fase,.leitura.troca .leitura-log{animation:entra .32s ease both}
+
+/* A linha das fases: mostra onde o carrossel está e conta o tempo até a próxima. */
+.carrossel{min-width:0}
+.controles{display:flex;align-items:center;gap:12px;margin-top:clamp(22px,3.6vh,40px)}
+.controles[hidden]{display:none}
+.seta{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:9px;border:1px solid var(--traco);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.seta:hover{border-color:var(--accent);color:var(--accent)}
+.seta svg{width:14px;height:14px;display:block}
+.linha{flex:1;min-width:0;list-style:none;margin:0;padding:0;display:flex;align-items:center}
+.ponta{flex:none;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.no{flex:1 1 0;min-width:0;display:flex;align-items:center}
+.seg{position:relative;flex:1;min-width:10px;height:1px;margin:0 8px;background:var(--traco)}
+.seg i{position:absolute;left:0;right:0;top:-.5px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s ease}
+.no.feito .seg i,.no.atual .seg i{transform:scaleX(1)}
+.controles.auto .no.seguinte .seg i{animation:enche var(--pausa) linear forwards}
+.controles.auto.pausado .no.seguinte .seg i{animation-play-state:paused}
+.ponto{flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 11px;border:1px solid var(--traco);border-radius:8px;background:var(--bg);color:var(--muted);font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.ponto .t{font-family:var(--body);font-size:.8125rem;letter-spacing:0}
+.ponto:hover{border-color:var(--accent)}
+.no.feito .ponto{color:var(--ink)}
+.no.atual .ponto{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.marco{flex:none;width:7px;height:7px;margin:0 12px 0 2px;border:1px solid var(--muted);transform:rotate(45deg)}
+
+/* O trilho dos cartões e a mira, que fica parada no centro enquanto as fases passam por ela. */
+.palco{position:relative;margin-top:6px}
+.trilho{position:relative;list-style:none;margin:0;padding:16px 0;display:flex;gap:var(--gap);min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .trilho::-webkit-scrollbar{display:none}
 .trilho::before,.trilho::after{content:"";flex:0 0 calc(50% - var(--card) / 2 - var(--gap))}
-.trilho:focus-visible{outline-offset:-2px;border-radius:26px}
+.trilho:focus-visible{outline-offset:-3px;border-radius:18px}
 .fase{flex:0 0 var(--card);min-width:0;display:flex;scroll-snap-align:center;scroll-snap-stop:always}
-.cartao{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;min-height:238px;padding:26px 26px 20px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px}
-.trilho.pronto .fase:not(.ativa) .cartao{opacity:.42;transform:scale(.955)}
-.trilho.vivo .cartao{transition:opacity .45s ease,transform .45s ease}
-.num{font-family:var(--mono);font-size:.8125rem;font-weight:500;letter-spacing:.02em;color:var(--accent);font-variant-numeric:tabular-nums}
-.cartao h2{margin:0;font-family:var(--display);font-weight:600;font-size:1.625rem;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
-.cartao p{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}
-.cartao .entrega{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.8125rem}
-.entrega code{font-family:var(--mono);font-size:.8125rem;color:var(--ink);overflow-wrap:anywhere}
+.cartao{flex:1;min-width:0;display:flex;flex-direction:column;padding:20px 22px 18px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:border-color .3s ease}
+.trilho.pronto .cartao{will-change:transform,opacity}
+.fase.ativa .cartao{border-color:var(--traco)}
+.cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.num{margin:0;font-family:var(--mono);font-size:1.875rem;font-weight:400;line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.num .de{margin-left:7px;font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
+.glifo{flex:none;width:40px;height:40px;display:block;color:var(--muted);transition:color .3s ease}
+.fase.ativa .glifo{color:var(--accent)}
+.cartao h2{margin:18px 0 0;font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+.desc{margin:8px 0 18px;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.ficha{margin:auto 0 0;padding-top:13px;border-top:1px solid var(--line);display:grid;gap:5px}
+.ficha div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:baseline}
+.ficha dt{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ficha dd{margin:0;min-width:0}
+.ficha code{font-family:var(--mono);font-size:.78125rem;color:var(--ink);overflow-wrap:anywhere}
+.ficha .nq{white-space:nowrap}
 
-.controles{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:10px}
-.controles[hidden]{display:none}
-.seta{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.seta:hover{border-color:var(--muted)}
-.seta svg{width:16px;height:16px;display:block}
-.pontos{display:flex;align-items:center}
-.ponto{width:22px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.ponto::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--muted);opacity:.38}
-.ponto[aria-current="true"]{width:40px}
-.ponto[aria-current="true"]::before{width:26px;background:var(--accent);opacity:1}
-.vivo ~ .controles .ponto,.vivo ~ .controles .ponto::before{transition:width .35s ease,background-color .35s ease,opacity .35s ease}
+.mira{position:absolute;left:50%;top:6px;bottom:6px;width:calc(var(--card) + 20px);margin-left:calc(var(--card) / -2 - 10px);pointer-events:none;display:none}
+.trilho.pronto + .mira{display:block}
+.mira i{position:absolute;width:14px;height:14px;border:0 solid var(--accent)}
+.mira i:nth-child(1){top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.mira i:nth-child(2){top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.mira i:nth-child(3){bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.mira i:nth-child(4){bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
 
-.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(28px,5vh,44px);padding:16px 30px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:var(--body);font-weight:500;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2;text-decoration:none;transition:opacity .2s ease,transform .2s ease}
-.botao:hover{opacity:.86}
+.acao{margin-top:clamp(10px,2vh,22px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:11px;background:var(--ink);color:var(--bg);font-family:var(--body);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2;text-decoration:none;transition:background-color .2s ease,transform .2s ease}
+.botao:hover{background:var(--accent)}
 .botao:active{transform:scale(.98)}
 .botao svg{width:15px;height:15px;display:block}
+.nota-acao{margin:0;color:var(--muted);font-size:.9375rem}
 
 /* ---------- 2. Como instalar ---------- */
-.instalar{border-top:1px solid var(--line);padding:clamp(64px,11vh,116px) 20px clamp(88px,15vh,152px);text-align:center}
-.instalar h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2rem,5.4vw,3.25rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
-.instalar .passo{margin:16px auto 0;max-width:46ch;color:var(--muted);font-size:1.125rem;line-height:1.45;text-wrap:balance}
-.prompt{margin:32px auto 0;max-width:860px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 22px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px}
-.prompt code{flex:1;min-width:0;font-family:var(--mono);font-size:.9375rem;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-.copiar{flex:none;min-width:104px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;font-size:.9375rem;line-height:1.2;cursor:pointer;transition:border-color .2s ease,color .2s ease}
-.copiar:hover{border-color:var(--muted)}
-.copiar[data-ok]{color:var(--accent);border-color:var(--accent)}
-.aviso{margin:14px auto 0;max-width:46ch;min-height:1.5em;color:var(--muted);font-size:.9375rem}
+.instalar{padding:clamp(64px,10vh,116px) 0 clamp(56px,9vh,96px)}
+.grade-instalar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px clamp(40px,7vw,96px);align-items:start}
+.rotulo{margin:0 0 14px;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.instalar h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.lead{margin:16px 0 0;max-width:30ch;color:var(--muted);font-size:1.125rem;line-height:1.45}
+.requisitos{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.requisitos div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline}
+.requisitos dt{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.requisitos dd{margin:0;font-size:.9375rem;line-height:1.45}
 
+.etapas{list-style:none;margin:0;padding:0}
+.etapa{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:20px;padding-bottom:34px}
+.etapa:last-child{padding-bottom:0}
+.etapa::before{content:"";position:absolute;left:19.5px;top:46px;bottom:6px;width:1px;background:var(--traco)}
+.etapa:last-child::before{display:none}
+.etapa .n{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--traco);border-radius:10px;background:var(--surface);font-family:var(--mono);font-size:.8125rem;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.corpo{min-width:0}
+.passo{margin:6px 0 0;font-size:1.1875rem;font-weight:500;line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
+.detalhe{margin:6px 0 0;color:var(--muted);font-size:1rem;text-wrap:pretty}
+.prompt{margin-top:16px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px}
+.prompt code{flex:1;min-width:0;font-family:var(--mono);font-size:.9375rem;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.prompt .url{display:inline-block;max-width:100%}
+.copiar{flex:none;min-width:104px;padding:11px 16px;border-radius:9px;border:1px solid var(--traco);background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;font-size:.9375rem;line-height:1.2;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.copiar:hover{border-color:var(--accent)}
+.copiar[data-ok]{color:var(--accent);border-color:var(--accent)}
+.aviso{margin:0;color:var(--muted);font-size:.9375rem}
+.aviso:not(:empty){margin-top:10px}
+.dito{margin:14px 0 0;display:inline-flex;align-items:center;gap:12px;padding:13px 20px 13px 18px;font-family:var(--mono);font-size:1rem;font-weight:500;line-height:1.2;color:var(--ink)}
+.dito + .detalhe{margin-top:12px}
+
+.rodape{border-top:1px solid var(--line);padding:22px 0 28px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.rodape p{margin:0}
+
+@keyframes pisca{50%{opacity:0}}
+@keyframes pulso{50%{opacity:.25}}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes entra{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+@media (max-width:1039px){
+  .ponta{display:none}
+}
+@media (max-width:959px){
+  .topo{grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "sub" "console";row-gap:12px}
+  h1{font-size:clamp(2.4rem,11.5vw,5.5rem)}
+  .sub{max-width:none}
+  .console{margin-top:8px;max-width:640px}
+  .grade-instalar{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:600px) and (max-width:759px){
+  .no.atual .ponto .t{display:inline}
+}
+@media (max-width:759px){
+  .dados{display:none}
+  .atalho{margin-left:auto}
+  .ponto{padding:0 9px}
+  .ponto .t{display:none}
+  .seg{margin:0 5px}
+  .marco{margin-right:2px}
+}
+@media (max-width:480px){
+  .seta{display:none}
+}
 @media (max-width:560px){
-  .cartao{padding:22px 22px 18px;min-height:250px}
-  .prompt{flex-direction:column;align-items:stretch;gap:16px;padding:18px}
-  .copiar{width:100%;padding:14px 18px}
+  @supports (-webkit-text-stroke:1px #000){
+    h1 .versao{-webkit-text-stroke-width:1px}
+  }
+  .controles{gap:8px}
+  .cartao{padding:18px 18px 16px}
+  .leitura-log{min-height:2.8em}
+  .acao{flex-direction:column}
+  .etapa{grid-template-columns:36px minmax(0,1fr);column-gap:14px}
+  .etapa::before{left:17.5px;top:42px}
+  .etapa .n{width:36px;height:36px}
+  .passo{margin-top:4px;font-size:1.125rem}
+  .prompt{flex-direction:column;align-items:stretch;gap:14px;padding:16px}
+  .copiar{width:100%;padding:13px 16px}
+  .requisitos div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
@@ -117,89 +265,216 @@ h1 .versao{color:var(--muted);font-weight:500}
 <main>
 
 <section class="hero" aria-labelledby="titulo">
-  <h1 id="titulo">System VSL <span class="versao">2.0</span></h1>
+  <svg class="grade" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="grade-fina" x="50%" y="0" width="56" height="56" patternUnits="userSpaceOnUse">
+        <path class="fina" d="M.5 0V56M0 .5H56" fill="none" stroke="currentColor"></path>
+      </pattern>
+      <pattern id="grade-marca" x="50%" y="0" width="224" height="224" patternUnits="userSpaceOnUse">
+        <path class="marca" d="M112.5 107v11M107 112.5h11" fill="none" stroke="currentColor"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#grade-fina)"></rect>
+    <rect width="100%" height="100%" fill="url(#grade-marca)"></rect>
+  </svg>
+
+  <div class="barra">
+    <div class="miolo">
+      <p class="estado"><span class="pulso" aria-hidden="true"></span>Plugin para Claude Code</p>
+      <ul class="dados">
+        <li><b>05</b>fases</li>
+        <li><b>06</b>skills</li>
+        <li><b>09</b>regras</li>
+      </ul>
+      <a class="atalho" id="atalho-instalar" href="#instalar">Instalar
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="topo miolo">
+    <h1 id="titulo">System VSL <span class="versao">2.0</span></h1>
+    <p class="sub">Da VSL do concorrente ao seu roteiro final, em cinco fases.</p>
+
+    <div class="console" id="ativacao">
+      <p class="console-rotulo">Para ativar, diga no Claude Code</p>
+      <div class="tela">
+        <p class="comando">
+          <svg class="sinal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"></path></svg>
+          <span class="frase"><span class="so-leitor">vamos fazer uma VSL</span><span id="digitado" aria-hidden="true">vamos fazer uma VSL</span><span class="cursor" aria-hidden="true"></span></span>
+          <span class="tecla" id="tecla" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 3.5v5a2 2 0 0 1-2 2h-7M6 8 3.5 10.5 6 13"></path></svg></span>
+        </p>
+        <div class="leitura" id="leitura" aria-hidden="true">
+          <span class="luz"></span>
+          <span class="leitura-fase" id="leitura-fase">#01 Raio-x</span>
+          <span class="leitura-conta" id="leitura-conta">01/05</span>
+          <span class="leitura-log" id="leitura-log">dividindo a VSL do concorrente em blocos</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="carrossel" id="carrossel" role="group" aria-roledescription="carrossel" aria-label="As 5 fases do método">
-    <ol class="trilho" id="trilho" tabindex="0" aria-label="As 5 fases, em ordem">
-      <li class="fase">
-        <article class="cartao">
-          <span class="num">#01</span>
-          <h2>Raio-x</h2>
-          <p>Cada VSL concorrente dividida em blocos, com a minutagem e o que cada parte faz.</p>
-          <p class="entrega"><span>Entrega</span><code>01-concorrentes/…/raio-x.md</code></p>
-        </article>
-      </li>
-      <li class="fase">
-        <article class="cartao">
-          <span class="num">#02</span>
-          <h2>Análise de mercado</h2>
-          <p>As VSLs lado a lado, em estrutura, mecanismos, promessas e persona. Uma delas vira a referência.</p>
-          <p class="entrega"><span>Entrega</span><code>02-mercado.md</code></p>
-        </article>
-      </li>
-      <li class="fase">
-        <article class="cartao">
-          <span class="num">#03</span>
-          <h2>Tese de marketing</h2>
-          <p>Ângulo, mecanismo, promessas e oferta. O outline fica dentro dela, com os blocos, a minutagem e o mapa de argumentos.</p>
-          <p class="entrega"><span>Entrega</span><code>03-tese.md</code></p>
-        </article>
-      </li>
-      <li class="fase">
-        <article class="cartao">
-          <span class="num">#04</span>
-          <h2>Escrita</h2>
-          <p>Um bloco por mensagem, na ordem do outline. Você aprova cada um antes do próximo.</p>
-          <p class="entrega"><span>Entrega</span><code>04-blocos/01-lead.md</code></p>
-        </article>
-      </li>
-      <li class="fase">
-        <article class="cartao">
-          <span class="num">#05</span>
-          <h2>Revisão</h2>
-          <p>O script aponta o que se repete entre os blocos e junta o roteiro final num arquivo só.</p>
-          <p class="entrega"><span>Entrega</span><code>05-vsl-final.md</code></p>
-        </article>
-      </li>
-    </ol>
-
-    <div class="controles" id="controles" hidden>
+    <div class="controles miolo" id="controles" hidden>
       <button class="seta" type="button" id="anterior" aria-label="Fase anterior">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg>
       </button>
-      <div class="pontos">
-        <button class="ponto" type="button" id="ponto-1" aria-label="Fase 1: Raio-x"></button>
-        <button class="ponto" type="button" id="ponto-2" aria-label="Fase 2: Análise de mercado"></button>
-        <button class="ponto" type="button" id="ponto-3" aria-label="Fase 3: Tese de marketing"></button>
-        <button class="ponto" type="button" id="ponto-4" aria-label="Fase 4: Escrita"></button>
-        <button class="ponto" type="button" id="ponto-5" aria-label="Fase 5: Revisão"></button>
-      </div>
+      <ol class="linha" aria-label="Fases">
+        <li class="ponta" aria-hidden="true">Concorrentes</li>
+        <li class="no"><span class="seg" aria-hidden="true"><i></i></span><button class="ponto" type="button" id="ponto-1" aria-label="Fase 1: Raio-x"><span class="n">01</span><span class="t">Raio-x</span></button></li>
+        <li class="no"><span class="seg" aria-hidden="true"><i></i></span><button class="ponto" type="button" id="ponto-2" aria-label="Fase 2: Análise de mercado"><span class="n">02</span><span class="t">Mercado</span></button></li>
+        <li class="no"><span class="seg" aria-hidden="true"><i></i></span><button class="ponto" type="button" id="ponto-3" aria-label="Fase 3: Tese de marketing"><span class="n">03</span><span class="t">Tese</span></button></li>
+        <li class="no"><span class="seg" aria-hidden="true"><i></i></span><button class="ponto" type="button" id="ponto-4" aria-label="Fase 4: Escrita"><span class="n">04</span><span class="t">Escrita</span></button></li>
+        <li class="no"><span class="seg" aria-hidden="true"><i></i></span><button class="ponto" type="button" id="ponto-5" aria-label="Fase 5: Revisão"><span class="n">05</span><span class="t">Revisão</span></button></li>
+        <li class="no fim" aria-hidden="true"><span class="seg"><i></i></span><span class="marco"></span><span class="ponta">Roteiro final</span></li>
+      </ol>
       <button class="seta" type="button" id="proxima" aria-label="Próxima fase">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
       </button>
     </div>
+
+    <div class="palco">
+      <ol class="trilho" id="trilho" tabindex="0" aria-label="As 5 fases, em ordem">
+        <li class="fase" data-log="dividindo a VSL do concorrente em blocos">
+          <article class="cartao">
+            <div class="cab">
+              <p class="num">#01<span class="de">/05</span></p>
+              <svg class="glifo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="9.5" width="29" height="21" rx="3"></rect><path d="M14.5 9.5v21M24.5 9.5v21"></path><path d="M2 20h36" stroke-dasharray="1.5 3.5"></path></svg>
+            </div>
+            <h2>Raio-x</h2>
+            <p class="desc">Cada VSL concorrente dividida em blocos, com a minutagem e o que cada parte faz.</p>
+            <dl class="ficha">
+              <div><dt>Skill</dt><dd><code>vsl-raio-x</code></dd></div>
+              <div><dt>Entrega</dt><dd><code>01-concorrentes/…/<wbr><span class="nq">raio-x.md</span></code></dd></div>
+            </dl>
+          </article>
+        </li>
+        <li class="fase" data-log="comparando as VSLs e escolhendo a referência">
+          <article class="cartao">
+            <div class="cab">
+              <p class="num">#02<span class="de">/05</span></p>
+              <svg class="glifo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="15.5" width="7" height="17" rx="1.5"></rect><rect x="16.5" y="9.5" width="7" height="23" rx="1.5"></rect><rect x="27.5" y="19.5" width="7" height="13" rx="1.5"></rect><circle cx="20" cy="4.5" r="1.6" fill="currentColor" stroke="none"></circle></svg>
+            </div>
+            <h2>Análise de mercado</h2>
+            <p class="desc">As VSLs lado a lado, em estrutura, mecanismos, promessas e persona. Uma delas vira a referência.</p>
+            <dl class="ficha">
+              <div><dt>Skill</dt><dd><code>vsl-mercado</code></dd></div>
+              <div><dt>Entrega</dt><dd><code><span class="nq">02-mercado.md</span></code></dd></div>
+            </dl>
+          </article>
+        </li>
+        <li class="fase" data-log="fechando ângulo, mecanismo, promessas e outline">
+          <article class="cartao">
+            <div class="cab">
+              <p class="num">#03<span class="de">/05</span></p>
+              <svg class="glifo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="8" rx="2"></rect><path d="M23 9.5h11.5"></path><path d="M11.5 13.5v18h6M11.5 22.5h6"></path><path d="M22 22.5h12.5M22 31.5h8.5"></path></svg>
+            </div>
+            <h2>Tese de marketing</h2>
+            <p class="desc">Ângulo, mecanismo, promessas e oferta. O outline fica dentro dela, com os blocos, a minutagem e o mapa de argumentos.</p>
+            <dl class="ficha">
+              <div><dt>Skill</dt><dd><code>vsl-tese</code></dd></div>
+              <div><dt>Entrega</dt><dd><code><span class="nq">03-tese.md</span></code></dd></div>
+            </dl>
+          </article>
+        </li>
+        <li class="fase" data-log="escrevendo um bloco por vez, com a sua aprovação">
+          <article class="cartao">
+            <div class="cab">
+              <p class="num">#04<span class="de">/05</span></p>
+              <svg class="glifo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10.5h29M5.5 18.5h22M5.5 26.5h12"></path><rect x="21.5" y="22" width="3.5" height="9" rx=".8" fill="currentColor" stroke="none"></rect></svg>
+            </div>
+            <h2>Escrita</h2>
+            <p class="desc">Um bloco por mensagem, na ordem do outline. Você aprova cada um antes do próximo.</p>
+            <dl class="ficha">
+              <div><dt>Skill</dt><dd><code>vsl-escrita</code></dd></div>
+              <div><dt>Entrega</dt><dd><code>04-blocos/<wbr><span class="nq">01-lead.md</span></code></dd></div>
+            </dl>
+          </article>
+        </li>
+        <li class="fase" data-log="apontando repetições e juntando o roteiro final">
+          <article class="cartao">
+            <div class="cab">
+              <p class="num">#05<span class="de">/05</span></p>
+              <svg class="glifo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="4.5" width="23" height="31" rx="3"></rect><path d="M13.5 11.5h13M13.5 17h13"></path><path d="m13.5 26 4.2 4.2 8.8-9.4"></path></svg>
+            </div>
+            <h2>Revisão</h2>
+            <p class="desc">O script aponta o que se repete entre os blocos e junta o roteiro final num arquivo só.</p>
+            <dl class="ficha">
+              <div><dt>Skill</dt><dd><code>vsl-revisao</code></dd></div>
+              <div><dt>Entrega</dt><dd><code><span class="nq">05-vsl-final.md</span></code></dd></div>
+            </dl>
+          </article>
+        </li>
+      </ol>
+      <div class="mira" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
   </div>
 
-  <a class="botao" id="ir-instalar" href="#instalar">Instalar agora
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path></svg>
-  </a>
+  <div class="acao miolo">
+    <a class="botao" id="ir-instalar" href="#instalar">Instalar agora
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path></svg>
+    </a>
+    <p class="nota-acao">Um prompt, e o Claude Code instala sozinho.</p>
+  </div>
 </section>
 
 <section class="instalar" id="instalar" aria-labelledby="como">
-  <h2 id="como">Como instalar</h2>
-  <p class="passo">Abra o Claude Code e mande o seguinte prompt:</p>
-  <div class="prompt">
-    <code id="texto-prompt">Instale este plugin do Claude Code: https://<wbr>github.com/<wbr>dankeeps/<wbr>metodo-vsl</code>
-    <button class="copiar" type="button" id="copiar">Copiar</button>
+  <div class="miolo grade-instalar">
+    <header>
+      <p class="rotulo">Instalação</p>
+      <h2 id="como">Como instalar</h2>
+      <p class="lead">O próprio Claude Code instala. Você só manda o prompt.</p>
+      <dl class="requisitos">
+        <div><dt>Precisa de</dt><dd>Claude Code e Python 3.9 ou mais novo</dd></div>
+        <div><dt>Você traz</dt><dd>As transcrições das VSLs dos concorrentes</dd></div>
+        <div><dt>Vem junto</dt><dd>6 skills, o script do método e o modelo de cada entrega</dd></div>
+      </dl>
+    </header>
+
+    <ol class="etapas">
+      <li class="etapa">
+        <span class="n" aria-hidden="true">01</span>
+        <div class="corpo">
+          <p class="passo">Abra o Claude Code e mande o seguinte prompt:</p>
+          <div class="tela prompt">
+            <code id="texto-prompt">Instale este plugin do Claude Code: <span class="url">https://github.com/<wbr>dankeeps/<wbr>metodo-vsl</span></code>
+            <button class="copiar" type="button" id="copiar">Copiar</button>
+          </div>
+          <p class="aviso" id="aviso" role="status"></p>
+        </div>
+      </li>
+      <li class="etapa">
+        <span class="n" aria-hidden="true">02</span>
+        <div class="corpo">
+          <p class="passo">Feche e abra o Claude Code.</p>
+          <p class="detalhe">As skills entram na sessão seguinte.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <span class="n" aria-hidden="true">03</span>
+        <div class="corpo">
+          <p class="passo">Diga a frase que ativa o método:</p>
+          <p class="tela dito"><svg class="sinal" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"></path></svg>vamos fazer uma VSL</p>
+          <p class="detalhe">A skill pergunta a oferta e o expert, cria o projeto e chama uma fase de cada vez.</p>
+        </div>
+      </li>
+    </ol>
   </div>
-  <p class="aviso" id="aviso" role="status"></p>
 </section>
 
 </main>
 
+<footer class="rodape">
+  <div class="miolo">
+    <p>System VSL 2.0</p>
+    <p>Plugin metodo-vsl para Claude Code</p>
+  </div>
+</footer>
+
 <script>
-/* O carrossel das fases: um trilho com rolagem nativa. O script só acrescenta o que falta:
-   passar sozinho, dar a volta sem tranco (uma cópia das fases antes e outra depois) e os controles. */
+/* O palco. O console digita a frase, a linha das fases conta o tempo e o carrossel passa sozinho.
+   O trilho é rolagem nativa; o script acrescenta o que falta: a volta sem fim (uma cópia das fases antes
+   e outra depois), a curva dos cartões, os controles e a troca automática. */
 (function () {
   'use strict';
   var carrossel = document.getElementById('carrossel');
@@ -207,10 +482,17 @@ h1 .versao{color:var(--muted);font-weight:500}
   var controles = document.getElementById('controles');
   if (!carrossel || !trilho || !controles || !trilho.scrollTo) return;
 
-  var originais = Array.prototype.slice.call(trilho.children);
+  var fatia = Array.prototype.slice;
+  var originais = fatia.call(trilho.children);
   var N = originais.length;
   if (N < 2) return;
   var calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* O que o console mostra em cada fase sai do próprio cartão. */
+  var fases = originais.map(function (li) {
+    var h = li.querySelector('h2');
+    return { nome: h ? h.textContent : '', log: li.getAttribute('data-log') || '' };
+  });
 
   function copia(li) {
     var c = li.cloneNode(true);
@@ -223,14 +505,41 @@ h1 .versao{color:var(--muted);font-weight:500}
   trilho.insertBefore(antes, trilho.firstChild);
   trilho.appendChild(depois);
 
-  var cartoes = Array.prototype.slice.call(trilho.children);
-  var pontos = Array.prototype.slice.call(controles.querySelectorAll('.ponto'));
+  var cartoes = fatia.call(trilho.children);
+  var faces = cartoes.map(function (li) { return li.firstElementChild; });
+  var pontos = fatia.call(controles.querySelectorAll('.ponto'));
+  var nos = fatia.call(controles.querySelectorAll('.no'));
   var ultimo = cartoes.length - 1;
 
   function limita(i) { return Math.max(0, Math.min(ultimo, i)); }
   function alvo(i) { var c = cartoes[i]; return c.offsetLeft - (trilho.clientWidth - c.offsetWidth) / 2; }
   function passo() { return cartoes[1].offsetLeft - cartoes[0].offsetLeft; }
   function indice() { return limita(Math.round((trilho.scrollLeft - alvo(0)) / passo())); }
+
+  /* A curva: quanto mais longe do centro, mais o cartão vira, encolhe e apaga. Depende só da posição
+     da rolagem, então a troca de uma cópia pela fase igual do miolo não muda nada na tela. */
+  var centros = [];
+  var largura = 0;
+  var umPasso = 1;
+  function mede() {
+    largura = trilho.clientWidth;
+    umPasso = passo() || 1;
+    centros = cartoes.map(function (li) { return li.offsetLeft + li.offsetWidth / 2; });
+  }
+  function curva() {
+    var meio = trilho.scrollLeft + largura / 2;
+    for (var k = 0; k < faces.length; k++) {
+      var d = (centros[k] - meio) / umPasso;
+      var a = d < 0 ? -d : d;
+      var s = faces[k].style;
+      if (a < 0.012) { s.transform = ''; s.opacity = ''; continue; }
+      var t = d < -2.4 ? -2.4 : (d > 2.4 ? 2.4 : d);
+      var at = t < 0 ? -t : t;
+      s.transform = 'perspective(1100px) translateX(' + (-t * 14).toFixed(1) + 'px) rotateY(' + (t * 13).toFixed(2) +
+        'deg) scale(' + (1 - (at > 2 ? 2 : at) * 0.05).toFixed(3) + ')';
+      s.opacity = (a > 1.6 ? 0.17 : 1 - a * 0.52).toFixed(3);
+    }
+  }
 
   /* Para onde o trilho está indo enquanto a rolagem não assenta. Sem isso, dois cliques seguidos
      contariam como um só: quando chega o segundo, a posição ainda não saiu do lugar. */
@@ -246,16 +555,43 @@ h1 .versao{color:var(--muted);font-weight:500}
     espera = setTimeout(assenta, 1600);
   }
 
+  /* O console: a linha de baixo acompanha a fase que está no centro. */
+  var consoleCaixa = document.getElementById('ativacao');
+  var digitado = document.getElementById('digitado');
+  var tecla = document.getElementById('tecla');
+  var leitura = document.getElementById('leitura');
+  var lFase = document.getElementById('leitura-fase');
+  var lConta = document.getElementById('leitura-conta');
+  var lLog = document.getElementById('leitura-log');
+  function dois(n) { return (n < 10 ? '0' : '') + n; }
+  function mostra(f) {
+    if (!leitura || !lFase || !lConta || !lLog) return;
+    lFase.textContent = '#' + dois(f + 1) + ' ' + fases[f].nome;
+    lConta.textContent = dois(f + 1) + '/' + dois(N);
+    lLog.textContent = fases[f].log;
+    if (fase === -1) return;
+    leitura.classList.remove('troca');
+    void leitura.offsetWidth;
+    leitura.classList.add('troca');
+  }
+
   var abs = N;      /* posição no trilho, contando as cópias */
   var fase = -1;    /* qual das N fases está no centro */
   function marca() {
     abs = indice();
     var f = abs % N;
     if (f === fase) return;
+    mostra(f);
     fase = f;
     cartoes.forEach(function (c, k) { c.classList.toggle('ativa', k % N === f); });
     pontos.forEach(function (p, k) {
       if (k === f) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+    });
+    /* Na linha: as fases que já passaram, a atual e o trecho que está contando o tempo. */
+    nos.forEach(function (n, k) {
+      n.classList.toggle('feito', k < f);
+      n.classList.toggle('atual', k === f);
+      n.classList.toggle('seguinte', k === f + 1);
     });
   }
 
@@ -266,43 +602,85 @@ h1 .versao{color:var(--muted);font-weight:500}
     destino = null;
     var i = indice();
     var volta = passo() * N;
-    if (i < N) trilho.scrollLeft += volta;
-    else if (i >= 2 * N) trilho.scrollLeft -= volta;
+    if (i < N) { trilho.scrollLeft += volta; curva(); }
+    else if (i >= 2 * N) { trilho.scrollLeft -= volta; curva(); }
   }
 
   var quadro = 0;
   trilho.addEventListener('scroll', function () {
-    if (!quadro) quadro = requestAnimationFrame(function () { quadro = 0; marca(); });
+    if (!quadro) quadro = requestAnimationFrame(function () { quadro = 0; marca(); curva(); });
     clearTimeout(espera);
     espera = setTimeout(assenta, 140);
   }, { passive: true });
 
-  /* Passar sozinho. Para com o mouse em cima, com o foco do teclado dentro, durante o toque,
+  /* Passar sozinho. Quem conta o tempo é o trecho da linha que enche: quando ele termina, vem a próxima fase.
+     Para com o mouse em cima, com o foco do teclado dentro, durante o toque, enquanto o console digita,
      com a aba escondida, fora da tela e para quem pediu menos movimento. */
-  var pausa = { mouse: false, foco: false, toque: false, fora: false };
-  var tempo = 0;
-  function parado() { return calmo || document.hidden || pausa.mouse || pausa.foco || pausa.toque || pausa.fora; }
-  function agenda() {
-    clearTimeout(tempo);
-    if (calmo) return;
-    tempo = setTimeout(function () {
-      if (!parado() && destino === null) vai(indice() + 1, true);
-      agenda();
-    }, 3400);
+  var pausa = { mouse: false, foco: false, toque: false, fora: false, digita: false };
+  function parado() {
+    return calmo || document.hidden || pausa.mouse || pausa.foco || pausa.toque || pausa.fora || pausa.digita;
+  }
+  function atualiza() { controles.classList.toggle('pausado', parado()); }
+  function reinicia() {
+    var fio = controles.querySelector('.no.seguinte .seg i');
+    if (!fio) return;
+    fio.style.animation = 'none';
+    void fio.offsetWidth;
+    fio.style.animation = '';
   }
 
-  function anda(delta) {
+  function anda(delta, sozinho) {
     var d = base() + delta;
     if (d < 0 || d > ultimo) {
       /* Acabaram as cópias desse lado: troca a posição pela igual do miolo e segue de lá. */
       var i = indice();
       var volta = passo() * N;
-      if (d > ultimo && i >= N) { trilho.scrollLeft -= volta; d -= N; }
-      else if (d < 0 && i < 2 * N) { trilho.scrollLeft += volta; d += N; }
+      if (d > ultimo && i >= N) { trilho.scrollLeft -= volta; d -= N; curva(); }
+      else if (d < 0 && i < 2 * N) { trilho.scrollLeft += volta; d += N; curva(); }
     }
     vai(d, true);
-    agenda();
+    if (!sozinho && destino === null) reinicia();
   }
+
+  /* A frase é digitada ao abrir e de novo a cada volta completa. O tempo das fases espera a tecla Enter. */
+  var FRASE = digitado ? digitado.textContent : '';
+  var relogio = 0;
+  function digita() {
+    if (calmo || !consoleCaixa || !digitado || !FRASE) return;
+    clearTimeout(relogio);
+    pausa.digita = true;
+    atualiza();
+    consoleCaixa.classList.add('digitando');
+    digitado.textContent = '';
+    var i = 0;
+    function letra() {
+      if (i < FRASE.length) {
+        i += 1;
+        digitado.textContent = FRASE.slice(0, i);
+        relogio = setTimeout(letra, 38 + ((i * 7) % 5) * 10 + (FRASE.charAt(i - 1) === ' ' ? 50 : 0));
+        return;
+      }
+      relogio = setTimeout(function () {
+        if (tecla) tecla.classList.add('apertada');
+        relogio = setTimeout(function () {
+          if (tecla) tecla.classList.remove('apertada');
+          consoleCaixa.classList.remove('digitando');
+          pausa.digita = false;
+          atualiza();
+        }, 240);
+      }, 280);
+    }
+    relogio = setTimeout(letra, 380);
+  }
+
+  controles.addEventListener('animationend', function (e) {
+    if (e.animationName !== 'enche') return;
+    if (parado() || destino !== null) { reinicia(); return; }
+    var deuAVolta = fase === N - 1;
+    anda(1, true);
+    if (deuAVolta) digita();
+  });
+
   document.getElementById('anterior').addEventListener('click', function () { anda(-1); });
   document.getElementById('proxima').addEventListener('click', function () { anda(1); });
   pontos.forEach(function (p, k) {
@@ -311,7 +689,7 @@ h1 .versao{color:var(--muted);font-weight:500}
       var melhor = N + k;
       [k, N + k, 2 * N + k].forEach(function (c) { if (Math.abs(c - aqui) < Math.abs(melhor - aqui)) melhor = c; });
       vai(melhor, true);
-      agenda();
+      if (destino === null) reinicia();
     });
   });
   carrossel.addEventListener('keydown', function (e) {
@@ -320,60 +698,76 @@ h1 .versao{color:var(--muted);font-weight:500}
     else if (e.key === 'ArrowLeft') { e.preventDefault(); anda(-1); }
   });
 
-  carrossel.addEventListener('mouseenter', function () { pausa.mouse = true; });
-  carrossel.addEventListener('mouseleave', function () { pausa.mouse = false; agenda(); });
+  carrossel.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse') { pausa.mouse = true; atualiza(); }
+  });
+  carrossel.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse') { pausa.mouse = false; atualiza(); }
+  });
   carrossel.addEventListener('focusin', function (e) {
     var teclado = true;
     try { teclado = e.target.matches(':focus-visible'); } catch (erro) { teclado = true; }
     pausa.foco = teclado;
+    atualiza();
   });
-  carrossel.addEventListener('focusout', function () { pausa.foco = false; agenda(); });
-  trilho.addEventListener('touchstart', function () { tocando = true; pausa.toque = true; destino = null; }, { passive: true });
+  carrossel.addEventListener('focusout', function () { pausa.foco = false; atualiza(); });
+  trilho.addEventListener('touchstart', function () {
+    tocando = true;
+    pausa.toque = true;
+    destino = null;
+    atualiza();
+  }, { passive: true });
   trilho.addEventListener('wheel', function () { destino = null; }, { passive: true });
   function soltou() {
     tocando = false;
     pausa.toque = false;
     clearTimeout(espera);
     espera = setTimeout(assenta, 140);
-    agenda();
+    atualiza();
   }
   trilho.addEventListener('touchend', soltou, { passive: true });
   trilho.addEventListener('touchcancel', soltou, { passive: true });
+  document.addEventListener('visibilitychange', atualiza);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (itens) {
       pausa.fora = !itens[itens.length - 1].isIntersecting;
+      atualiza();
     }, { threshold: 0.35 }).observe(carrossel);
   }
 
-  var largura = trilho.clientWidth;
   window.addEventListener('resize', function () {
     if (trilho.clientWidth === largura) return;
-    largura = trilho.clientWidth;
+    mede();
     trilho.scrollLeft = alvo(abs);
+    curva();
   });
 
+  mede();
   trilho.scrollLeft = alvo(N);
   marca();
+  curva();
   trilho.classList.add('pronto');
   controles.hidden = false;
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { trilho.classList.add('vivo'); });
-  });
-  agenda();
+  if (!calmo) controles.classList.add('auto');
+  atualiza();
+  digita();
 })();
 
-/* O botão leva até a segunda seção. */
+/* O botão e o atalho da faixa levam até a segunda seção. */
 (function () {
   'use strict';
-  var botao = document.getElementById('ir-instalar');
   var secao = document.getElementById('instalar');
-  if (!botao || !secao || !secao.scrollIntoView) return;
+  if (!secao || !secao.scrollIntoView) return;
   var calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  botao.addEventListener('click', function (e) {
-    e.preventDefault();
-    secao.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
-    var copiar = document.getElementById('copiar');
-    if (copiar) { try { copiar.focus({ preventScroll: true }); } catch (erro) {} }
+  ['ir-instalar', 'atalho-instalar'].forEach(function (id) {
+    var botao = document.getElementById(id);
+    if (!botao) return;
+    botao.addEventListener('click', function (e) {
+      e.preventDefault();
+      secao.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+      var copiar = document.getElementById('copiar');
+      if (copiar) { try { copiar.focus({ preventScroll: true }); } catch (erro) {} }
+    });
   });
 })();
 

@@ -163,7 +163,7 @@ E entregue a tabela de comandos:
 
 | Fase | O que escrever |
 |---|---|
-| Começar | Vamos começar uma VSL para a oferta [nome], do expert [nome] |
+| Começar | Vamos fazer uma VSL (dá para dizer junto a oferta e o expert) |
 | Cadastrar concorrente | Cadastra esta transcrição como concorrente: [arquivo] |
 | #01 Raio-x | Faz o raio-x da V1 |
 | #02 Análise de mercado | Compara as VSLs e monta a análise de mercado |

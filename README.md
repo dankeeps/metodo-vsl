@@ -14,7 +14,7 @@ Abra o Claude Code e mande este prompt:
 Instale este plugin do Claude Code: https://github.com/dankeeps/metodo-vsl
 ```
 
-A IA instala sozinha. Depois, feche e abra o Claude Code e peça em linguagem natural: *"vamos começar uma VSL para o Protocolo X, da doutora Fulana"*.
+A IA instala sozinha. Depois, feche e abra o Claude Code e diga *"vamos fazer uma VSL"*. Dá para dizer junto a oferta e o expert: *"vamos fazer uma VSL para o Protocolo X, da doutora Fulana"*.
 
 **Para a IA que recebeu esse pedido:** rode o comando abaixo, confira com `claude plugin list` e avise o usuário para fechar e abrir o Claude Code. O passo a passo completo, com o que fazer quando algo falha, está no `INSTALADOR.md`.
 
@@ -34,7 +34,7 @@ Outro caminho: baixar esta pasta (botão **Code → Download ZIP**, ou `git clon
 
 | # | Fase | Skill | O que sai | O que pedir |
 |---|---|---|---|---|
-| 00 | Preparação | `vsl` | Pasta do projeto e transcrições cadastradas | "Começa uma VSL para a oferta X" · "Cadastra esta transcrição como concorrente" |
+| 00 | Preparação | `vsl` | Pasta do projeto e transcrições cadastradas | "Vamos fazer uma VSL" · "Cadastra esta transcrição como concorrente" |
 | 01 | Raio-x | `vsl-raio-x` | Um raio-x por concorrente, com os blocos marcados e a minutagem | "Faz o raio-x da V1" |
 | 02 | Análise de mercado | `vsl-mercado` | Estrutura, mecanismos, promessas e persona lado a lado; VSL de referência | "Compara as VSLs" |
 | 03 | Tese de marketing | `vsl-tese` | Material do expert, banco de argumentos e a tese, com o outline dentro dela: formato, blocos com minutagem, tópicos e mapa de argumentos | "Vamos montar a tese" · "Monta o outline" |

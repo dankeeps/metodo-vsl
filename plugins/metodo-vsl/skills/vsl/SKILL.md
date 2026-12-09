@@ -1,6 +1,6 @@
 ---
 name: vsl
-description: "Método VSL: leva uma VSL (vídeo de vendas) do zero ao roteiro final em etapas, com tudo salvo em arquivos .md: raio-x de cada concorrente, análise de mercado, tese de marketing (com o outline dentro dela), escrita bloco a bloco e revisão. Esta é a porta de entrada: cria o projeto, cadastra as transcrições, mostra em que etapa o projeto está e chama a skill da etapa certa. Use quando pedirem para criar, planejar ou escrever uma VSL, começar um projeto de VSL, cadastrar a transcrição de um concorrente, ou perguntarem onde o projeto parou e qual o próximo passo. Não é para anúncio curto."
+description: "Método VSL: leva uma VSL (vídeo de vendas) do zero ao roteiro final em etapas, com tudo salvo em arquivos .md: raio-x de cada concorrente, análise de mercado, tese de marketing (com o outline dentro dela), escrita bloco a bloco e revisão. Esta é a porta de entrada: cria o projeto, cadastra as transcrições, mostra em que etapa o projeto está e chama a skill da etapa certa. Use quando disserem 'vamos fazer uma VSL' ou pedirem para criar, planejar ou escrever uma VSL, começar um projeto de VSL, cadastrar a transcrição de um concorrente, ou perguntarem onde o projeto parou e qual o próximo passo. Não é para anúncio curto."
 ---
 
 # Método VSL
