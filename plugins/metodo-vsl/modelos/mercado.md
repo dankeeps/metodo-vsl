@@ -70,7 +70,7 @@ Falas copiadas como foram escritas, cada uma com o link de onde saiu. Sem link, 
 
 <!--
 Preenchido com o usuário, nunca por conta própria:
-- VSL de referência (a que dá a estrutura, a minutagem e o teto de estudos):
-- O que pegamos de cada VSL:
+- VSL de referência (a base: dá a minutagem, o teto de estudos e o ponto de partida da estrutura):
+- O que pegamos de cada VSL (se a estrutura for uma mistura, de qual VSL vem cada bloco e onde ele entra):
 - Nível de sofisticação que vamos mirar:
 -->

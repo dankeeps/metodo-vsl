@@ -92,8 +92,8 @@ Se você não tem acesso à web nesta sessão, diga isso. Não escreva falas "t�
 
 **DECISÕES:** aqui você pergunta. Traga a sua recomendação com o motivo em uma linha, e espere a resposta:
 
-1. **Qual é a VSL de referência?** É a que dá a estrutura, a minutagem e o teto de estudos da nossa. Normalmente a mais próxima do nosso expert e do nosso produto.
-2. **O que pegamos de cada VSL?** Por exemplo: a estrutura da V2, o gancho da V3, o argumento contra o remédio da V1.
+1. **Qual é a VSL de referência?** É a base da nossa VSL: dá a minutagem, o teto de estudos e o ponto de partida da estrutura. Normalmente a mais próxima do nosso expert e do nosso produto.
+2. **O que pegamos de cada VSL?** Isso vale também para a estrutura: ela pode ser uma mistura das três, com a referência de base e blocos das outras duas encaixados nela. Por exemplo: a estrutura da V2 de base; da V1, a Discovery Story no lugar do inimigo comum e o argumento contra o remédio; da V3, o gancho e a quebra de objeção antes da oferta. Quando a peça for um bloco, escreva de qual VSL ele vem e onde entra.
 3. **Que nível de sofisticação vamos mirar?**
 
 Quando ele responder, registre a referência:

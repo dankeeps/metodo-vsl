@@ -172,7 +172,7 @@ A lista exata de blocos, na ordem, com a função de cada um **nesta VSL** (não
 - Numeração simples: 01, 02, 03. Sem 2.1.
 - A minutagem parte da VSL de referência. Deixe a coluna Palavras vazia: o script calcula a 150 palavras por minuto.
 - Pergunte ao usuário a duração total que ele quer e a duração da lead. Lead é onde ele mais costuma ter opinião.
-- A ordem parte da VSL de referência (`vsl.py referencia` mostra os blocos dela). Se você acha que outra ordem serve melhor a esta tese, proponha e explique; quem decide é o usuário.
+- A ordem parte da VSL de referência (`vsl.py referencia` mostra os blocos dela). Se em DECISÕES, no `02-mercado.md`, ficou combinada uma mistura, encaixe os blocos das outras VSLs onde foi decidido. Na função de cada um desses blocos, escreva de qual VSL ele veio ("veio da V1"); a duração dele nessa VSL está em `vsl.py blocos v1 --sub`. Se você acha que outra ordem serve melhor a esta tese, proponha e explique; quem decide é o usuário.
 
 ### 3. TÓPICOS POR BLOCO
 

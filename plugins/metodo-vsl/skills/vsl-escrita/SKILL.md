@@ -38,7 +38,7 @@ Vale também quando o roteiro já tem blocos escritos e você está retomando o 
 - No banco de argumentos: os grupos dos pontos lógicos que moram aqui. Se não houver grupo para eles, ou se o banco trouxer um aviso sobre um dado deste bloco, escreva com a tese e o expert e diga isso nas Notas.
 - No `03-expert.md`: os fatos, as falas e os números do expert para este bloco.
 - O fim do bloco anterior (o arquivo dele): o gancho que este bloco precisa pegar.
-- O bloco de mesma função na VSL de referência, na transcrição marcada: o **ritmo**. Quantas frases até a virada, o tamanho das frases, onde ela faz pergunta. Do concorrente vem o ritmo, e não as frases. Se a referência não tiver um bloco com essa função (o de mesmo nome faz outra coisa), siga o ritmo dos blocos já aprovados e diga isso nas Notas.
+- O bloco de mesma função na VSL de referência, na transcrição marcada: o **ritmo**. Quantas frases até a virada, o tamanho das frases, onde ela faz pergunta. Do concorrente vem o ritmo, e não as frases. Se a função do bloco, no outline, diz que ele veio de outra VSL, o ritmo vem do bloco dela, na transcrição marcada dessa VSL (`01-concorrentes/vN-nome/transcricao.md`). Se a referência não tiver um bloco com essa função (o de mesmo nome faz outra coisa), siga o ritmo dos blocos já aprovados e diga isso nas Notas.
 
 ### 2. Escreva no arquivo
 
