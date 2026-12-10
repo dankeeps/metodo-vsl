@@ -24,7 +24,7 @@ Se `${CLAUDE_PLUGIN_ROOT}` não estiver definido: `<pasta desta skill>/../../scr
 
 ## Antes de começar
 
-1. `vsl.py status`. A análise de mercado precisa estar aprovada.
+1. `vsl.py status`. A análise de mercado precisa estar aprovada. Se o projeto aparece com a oferta a definir, pergunte o nome da oferta, do expert e o nicho, e registre com `vsl.py oferta "Nome" --expert "Nome" --nicho "nicho"`.
 2. Leia `referencias/regras.md`, `referencias/blocos-da-vsl.md`, `02-mercado.md` inteiro e os raio-x.
 3. Veja o exemplo de tese pronta em `referencias/exemplos/tese-exemplo.md`.
 
@@ -226,7 +226,7 @@ Se ele vetar uma palavra mais tarde, no meio da escrita, ela entra aqui na hora.
 vsl.py referencia
 ```
 
-Sem nada depois, o comando só mostra a VSL de referência que foi escolhida na etapa #02, os blocos dela e a conta de estudos: as fontes que ela nomeia mais as vezes em que cita estudo sem dizer de quem é. A conta do script é uma pista. O número que vale é o da seção PROVAS do raio-x dela; se os dois não baterem, mostre os dois ao usuário e pergunte qual fica.
+Sem nada depois, o comando só mostra a VSL de referência que foi escolhida na etapa #02, os blocos dela e a conta de estudos: as fontes que ela nomeia mais as vezes em que cita estudo sem dizer de quem é. A conta do script é uma pista. O número que vale sai lendo as frases que `vsl.py estudos vN` lista para ela; se a sua contagem e a do script não baterem, mostre as duas ao usuário e pergunte qual fica.
 
 Escreva na seção `**Teto:** N` e, na tabela, quais estudos do banco vão ser usados e em que bloco. Escolha os mais fortes. O resto do banco fica de reserva.
 

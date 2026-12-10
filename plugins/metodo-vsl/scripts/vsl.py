@@ -784,7 +784,7 @@ SEC_RAIOX = [
     ("pontos", ["PONTOS LOGICOS"], "PONTOS LÓGICOS"),
     ("provas", ["PROVAS"], "PROVAS"),
     ("entregaveis", ["ENTREGAVEIS"], "ENTREGÁVEIS"),
-    ("one_belief", ["ONE BELIEF", "ONE BELIEVE"], "ONE BELIEF"),
+    ("one_belief", ["ONE BELIEF", "ONE BELIEVE"], "ONE BELIEVE"),
     ("promessas", ["PROMESSAS"], "PROMESSAS"),
     ("dores", ["DORES"], "DORES"),
     ("desejos", ["DESEJOS"], "DESEJOS"),
@@ -792,6 +792,8 @@ SEC_RAIOX = [
     ("solucoes", ["SOLUCOES COMUNS"], "SOLUÇÕES COMUNS"),
     ("situacoes", ["SITUACOES"], "SITUAÇÕES DE CONEXÃO"),
 ]
+RAIOX_OPCIONAL = {"formato", "provas"}  # de raio-x antigos: lidas se existirem, não cobradas
+RAIOX_OBRIG = [x for x in SEC_RAIOX if x[0] not in RAIOX_OPCIONAL]
 PARAFRASE_OK = {"crencas", "one_belief"}  # seções em que aspas costumam ser a voz do público, não a fala literal
 
 SEC_MERCADO = [
@@ -1407,25 +1409,60 @@ def acha_termos(txt: str, termos):
 # comandos: projeto
 # --------------------------------------------------------------------------
 
+OFERTA_A_DEFINIR = "(oferta a definir)"
+
+
 def cmd_novo(a):
     base = Path(a.pasta).expanduser() if a.pasta else Path.cwd()
     hoje = datetime.date.today().isoformat()
-    nome = re.sub(r"[\\/:*?\"<>|]+", " ", "VSL - %s - %s" % (a.oferta.strip(), hoje))
-    p = base / " ".join(nome.split())
-    if p.exists():
-        erro("a pasta já existe: %s" % p)
+    oferta = (a.oferta or "").strip()
+    nome = re.sub(r"[\\/:*?\"<>|]+", " ", "VSL - %s - %s" % (oferta, hoje) if oferta else "VSL - %s" % hoje)
+    nome = " ".join(nome.split())
+    p, n = base / nome, 2
+    while p.exists():
+        if oferta:
+            erro("a pasta já existe: %s" % p)
+        p, n = base / ("%s (%d)" % (nome, n)), n + 1
     (p / DIR_CONC).mkdir(parents=True)
     (p / DIR_BLOCOS / DIR_LEADS).mkdir(parents=True)
-    campos = {"OFERTA": a.oferta.strip(), "DATA": hoje}
+    campos = {"OFERTA": oferta or OFERTA_A_DEFINIR, "DATA": hoje}
     for modelo, destino in (("mercado.md", ARQ_MERCADO), ("expert.md", ARQ_EXPERT), ("tese.md", ARQ_TESE),
                             ("argumentos.md", ARQ_ARGS)):
         copia_modelo(modelo, p / destino, campos)
-    grava_manifesto(p, {"metodo": "vsl", "versao": 1, "oferta": a.oferta.strip(), "expert": a.expert or "",
+    grava_manifesto(p, {"metodo": "vsl", "versao": 1, "oferta": oferta, "expert": a.expert or "",
                         "nicho": a.nicho or "", "criado": hoje, "ppm": PPM, "referencia": "",
                         "concorrentes": [], "aprovacoes": {}})
     print("Projeto criado: %s" % p)
-    print("Próximo passo: cadastrar as transcrições dos concorrentes, uma por vez:")
-    print('  vsl.py -p "%s" concorrente "<arquivo da transcrição>" --nome "<nome do concorrente>"' % p)
+    print("Próximo passo: cadastrar a VSL do concorrente:")
+    print('  vsl.py -p "%s" concorrente "<arquivo da transcrição>" --nome "<produto ou truque (expert)>"' % p)
+
+
+def cmd_oferta(a):
+    """Registra (ou troca) o nome da nossa oferta, do expert e do nicho, depois de o projeto existir."""
+    p = acha_projeto(a.projeto)
+    m = le_manifesto(p)
+    if not (a.nome or a.expert or a.nicho):
+        print("Oferta: %s · expert: %s · nicho: %s" % (m.get("oferta") or "(a definir)", m.get("expert") or "(a definir)",
+                                                     m.get("nicho") or "(a definir)"))
+        return
+    if a.nome:
+        velho = m.get("oferta") or OFERTA_A_DEFINIR
+        for arq in (ARQ_MERCADO, ARQ_EXPERT, ARQ_TESE, ARQ_ARGS):
+            f = p / arq
+            txt = le(f)
+            if txt:
+                linhas = txt.split("\n", 1)
+                if linhas[0].startswith("# ") and linhas[0].rstrip().endswith("— " + velho):
+                    linhas[0] = linhas[0].rstrip()[: -len(velho)] + a.nome.strip()
+                    f.write_text("\n".join(linhas), encoding="utf-8")
+        m["oferta"] = a.nome.strip()
+    if a.expert:
+        m["expert"] = a.expert.strip()
+    if a.nicho:
+        m["nicho"] = a.nicho.strip()
+    grava_manifesto(p, m)
+    print("Registrado. Oferta: %s · expert: %s · nicho: %s" % (m.get("oferta") or "(a definir)",
+                                                            m.get("expert") or "(a definir)", m.get("nicho") or "(a definir)"))
 
 
 def cmd_concorrente(a):
@@ -1456,8 +1493,8 @@ def cmd_concorrente(a):
         print("  Os marcadores de bloco saíram junto com o texto antigo. Rode de novo: blocos %s --marcar" % c["tag"].lower())
         print("  O raio-x foi mantido, mas a aprovação dele caiu: rode `citacoes %s` e confira." % c["tag"].lower())
         return
-    if not a.nome:
-        erro("diga o nome do concorrente: --nome \"Nome\"")
+    if not (a.nome or "").strip():
+        a.nome = re.sub(r"[_-]+", " ", origem.stem).strip() or "Concorrente"
     n = 1 + max([int(c["tag"][1:]) for c in m["concorrentes"]] or [0])
     tag = "V%d" % n
     pasta = "v%d-%s" % (n, slug(a.nome))
@@ -1542,8 +1579,8 @@ def cmd_referencia(a):
         print("Os blocos dela ainda não foram marcados (rode: blocos %s --marcar)." % c["tag"].lower())
     print("Estudos que ela usa, pela conta do script: %d (%d fonte(s) nomeada(s): %s · %d vez(es) cita estudo sem "
           "dizer de quem é)." % (len(fontes) + semf, len(fontes), ", ".join(fontes) or "nenhuma", semf))
-    print("São %d frase(s) citando estudo. A conta do script é uma pista: confira com `estudos %s` e com a seção "
-          "PROVAS do raio-x." % (len(men), c["tag"].lower()))
+    print("São %d frase(s) citando estudo. A conta do script é uma pista: confira lendo as frases que `estudos %s` "
+          "lista." % (len(men), c["tag"].lower()))
     print("O número que valer vira o teto na tese (seção TETO DE ESTUDOS). Pela conta do script: “Teto: %d”."
           % (len(fontes) + semf))
 
@@ -1610,7 +1647,7 @@ def impede_aprovar(p: Path, m: dict, chave: str) -> list:
         c = acha_conc(m, chave.split(":")[1])
         pasta = p / DIR_CONC / c["pasta"]
         secs = divide_secoes(le(pasta / "raio-x.md"), SEC_RAIOX)
-        vazias = [x[2] for x in SEC_RAIOX if preenchida(secs.get(x[0], ""), 20) != "ok"]
+        vazias = [x[2] for x in RAIOX_OBRIG if preenchida(secs.get(x[0], ""), 20) != "ok"]
         if vazias:
             motivos.append("seções vazias: " + ", ".join(vazias))
         if len([b for b in blocos_principais(le(pasta / "transcricao.md")) if b["num"] != "0"]) < 3:
@@ -2101,8 +2138,7 @@ def cmd_estudos(a):
         print("  → %d frase(s) com cara de estudo, em %d momento(s) · %d fonte(s) nomeada(s): %s · %d vez(es) sem "
               "dizer de quem é\n" % (len(tudo), mom, len(fd), ", ".join(fd) or "nenhuma", semf))
     print("(É uma pista, e não a lista. Entra frase que só anuncia o estudo, e fica de fora prova contada sem as "
-          "palavras estudo, pesquisa, literatura ou o nome de uma instituição. Confira lendo e escreva em PROVAS a "
-          "contagem que vale.)")
+          "palavras estudo, pesquisa, literatura ou o nome de uma instituição. Confira lendo.)")
 
 
 # --------------------------------------------------------------------------
@@ -2713,7 +2749,7 @@ def cmd_status(a):
     p = acha_projeto(a.projeto)
     m = le_manifesto(p)
     fontes = fontes_concorrentes(p, m)
-    print("PROJETO: %s%s" % (m.get("oferta", ""), (" · expert: " + m["expert"]) if m.get("expert") else ""))
+    print("PROJETO: %s%s" % (m.get("oferta") or OFERTA_A_DEFINIR, (" · expert: " + m["expert"]) if m.get("expert") else ""))
     print("Pasta:   %s\n" % p)
     proximo = []
 
@@ -2726,7 +2762,7 @@ def cmd_status(a):
     nconc = len(m["concorrentes"])
     if nconc == 0:
         print("#00 Preparação   —        nenhum concorrente cadastrado")
-        proximo.append("cadastrar as transcrições dos concorrentes (comando `concorrente`). O método pede 3.")
+        proximo.append("cadastrar a VSL do concorrente (comando `concorrente`) e fazer o raio-x dela.")
     else:
         obs = "%d concorrente(s): %s" % (nconc, ", ".join("%s %s" % (c["tag"], c["nome"]) for c in m["concorrentes"]))
         if alterada:
@@ -2734,7 +2770,7 @@ def cmd_status(a):
             proximo.append("recuperar o texto original de %s (rode `integridade`). Nada segue com transcrição alterada."
                            % ", ".join(alterada))
         elif nconc < 3:
-            obs += " · o método pede 3 (dá para seguir com menos, se o usuário quiser)"
+            obs += " · para a análise de mercado o método pede 3 (dá para seguir com menos, se o usuário quiser)"
         print("#00 Preparação   %-8s %s" % ("ATENÇÃO" if alterada else "ok", obs))
 
     # 01
@@ -2744,10 +2780,10 @@ def cmd_status(a):
         pasta = p / DIR_CONC / c["pasta"]
         md = le(pasta / "raio-x.md")
         secs = divide_secoes(md, SEC_RAIOX)
-        vazias = [x[2] for x in SEC_RAIOX if preenchida(secs.get(x[0], ""), 20) != "ok"]
+        vazias = [x[2] for x in RAIOX_OBRIG if preenchida(secs.get(x[0], ""), 20) != "ok"]
         nblocos = len([b for b in blocos_principais(le(pasta / "transcricao.md")) if b["num"] != "0"])
         ap = estado_aprovacao(m, "raio-x:" + c["tag"], pasta / "raio-x.md")
-        if len(vazias) == len(SEC_RAIOX):
+        if len(vazias) == len(RAIOX_OBRIG):
             linhas_rx.append("     %s %-22s não começou" % (c["tag"], corta(c["nome"], 22)))
             proximo.append("fazer o raio-x da %s (%s) — skill vsl-raio-x." % (c["tag"], c["nome"]))
             continue
@@ -2867,8 +2903,10 @@ AJUDA = """
 vsl.py — Método VSL
 
   PROJETO
-    novo "Nome da oferta" [--pasta DIR] [--expert NOME] [--nicho TEXTO]
-    concorrente ARQUIVO --nome "Nome" [--duracao 38:20]     cadastra uma transcrição (.md .txt .srt .vtt)
+    novo ["Nome da oferta"] [--pasta DIR] [--expert NOME] [--nicho TEXTO]
+                                                            cria o projeto (o nome da oferta pode ficar para depois)
+    concorrente ARQUIVO [--nome "Nome"] [--duracao 38:20]   cadastra uma transcrição (.md .txt .srt .vtt)
+    oferta ["Nome"] [--expert NOME] [--nicho TEXTO]         registra ou mostra a oferta, o expert e o nicho
     concorrente ARQUIVO --substituir vN                     troca a transcrição de um concorrente já cadastrado
     status                                                  onde o projeto está e qual o próximo passo
     integridade                                             confere se o texto das transcrições continua original
@@ -2876,7 +2914,7 @@ vsl.py — Método VSL
                                                             (só aprova o que passa na conferência da etapa)
 
   #01 RAIO-X
-    blocos vN --marcar [--mapa ARQ]                         marca blocos e sub-blocos na transcrição (lê o BLOCOS DA VSL do raio-x)
+    blocos vN --marcar [--mapa ARQ]                         marca os blocos na transcrição (lê o BLOCOS DA VSL do raio-x)
     blocos vN [--sub]                                       tabela de palavras e minutagem por bloco (--sub: com os sub-blocos)
     blocos vN --limpar                                      tira os marcadores e devolve o arquivo do cadastro
     estudos [vN]                                            frases que citam estudo, pesquisa ou instituição
@@ -2920,7 +2958,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
 
     s = sub.add_parser("novo", parents=[comum])
-    s.add_argument("oferta")
+    s.add_argument("oferta", nargs="?")
     s.add_argument("--pasta")
     s.add_argument("--expert")
     s.add_argument("--nicho")
@@ -2929,6 +2967,10 @@ def main():
     s.add_argument("--nome")
     s.add_argument("--duracao")
     s.add_argument("--substituir", metavar="vN")
+    s = sub.add_parser("oferta", parents=[comum])
+    s.add_argument("nome", nargs="?")
+    s.add_argument("--expert")
+    s.add_argument("--nicho")
     sub.add_parser("status", parents=[comum])
     sub.add_parser("integridade", parents=[comum])
     s = sub.add_parser("aprovar", parents=[comum])
@@ -2969,7 +3011,7 @@ def main():
     if not hasattr(a, "projeto"):
         a.projeto = None
     comandos = {
-        "novo": cmd_novo, "concorrente": cmd_concorrente, "status": cmd_status, "integridade": cmd_integridade,
+        "novo": cmd_novo, "oferta": cmd_oferta, "concorrente": cmd_concorrente, "status": cmd_status, "integridade": cmd_integridade,
         "aprovar": cmd_aprovar, "blocos": cmd_blocos, "citacoes": cmd_citacoes, "estudos": cmd_estudos,
         "comparar": cmd_comparar, "referencia": cmd_referencia, "checklist": cmd_checklist, "bloco": cmd_bloco,
         "pendencias": cmd_pendencias, "revisar": cmd_revisar, "juntar": cmd_juntar, "contar": cmd_contar,

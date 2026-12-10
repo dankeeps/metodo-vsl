@@ -68,7 +68,7 @@ Lead alternativa também obedece: se a lead nova adianta um argumento que mora n
 
 VSL cheia de estudo é VSL chata. Nem tudo precisa de estudo: analogia, lógica e a experiência do expert também provam.
 
-O teto é o número de estudos que a VSL de referência usa: as fontes nomeadas mais as vezes em que ela cita estudo sem dizer de quem é. O comando `referencia`, sem nada depois, mostra a conta do script, que é uma pista; o número que vale é o da seção PROVAS do raio-x dela. O roteiro não passa disso.
+O teto é o número de estudos que a VSL de referência usa: as fontes nomeadas mais as vezes em que ela cita estudo sem dizer de quem é. O comando `referencia`, sem nada depois, mostra a conta do script, que é uma pista; o número que vale é o que sai lendo as frases que `estudos vN` lista para ela, confirmado com o usuário. O roteiro não passa disso.
 
 Estudo de concorrente entra como o mercado usa, com a etiqueta de onde veio (V1, V2, V3). Não "corrija" um dado por conta própria e não troque por outro sem dizer. Se desconfiar de um dado, avise uma vez nas Notas e deixe a decisão com o copywriter.
 

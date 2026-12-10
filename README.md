@@ -35,7 +35,7 @@ Outro caminho: baixar esta pasta (botão **Code → Download ZIP**, ou `git clon
 | # | Fase | Skill | O que sai | O que pedir |
 |---|---|---|---|---|
 | 00 | Preparação | `vsl` | Pasta do projeto e transcrições cadastradas | "Vamos fazer uma VSL" · "Cadastra esta transcrição como concorrente" |
-| 01 | Raio-x | `vsl-raio-x` | Um raio-x por concorrente, com os blocos marcados e a minutagem | "Faz o raio-x da V1" |
+| 01 | Raio-x | `vsl-raio-x` | Um one pager por concorrente (ângulo, blocos, mecanismo, entregáveis, promessas, persona), com os blocos marcados na transcrição | "Faz o raio-x da V1" |
 | 02 | Análise de mercado | `vsl-mercado` | Estrutura, mecanismos, promessas e persona lado a lado; VSL de referência | "Compara as VSLs" |
 | 03 | Tese de marketing | `vsl-tese` | Material do expert, banco de argumentos e a tese, com o outline dentro dela: formato, blocos com minutagem, tópicos e mapa de argumentos | "Vamos montar a tese" · "Monta o outline" |
 | 04 | Escrita | `vsl-escrita` | Um arquivo por bloco, um bloco por mensagem | "Escreve a lead" · "Próximo bloco" |
@@ -73,8 +73,8 @@ VSL - <oferta> - <data>/
 Quem roda é a IA, mas dá para usar na mão:
 
 ```bash
-vsl.py novo "Reset Intestinal" --expert "Simara"
-vsl.py concorrente "transcricao.md" --nome "Zanon 40+" --duracao 52:10
+vsl.py novo                      # cria o projeto; o nome da oferta pode vir depois (vsl.py oferta "Nome")
+vsl.py concorrente "transcricao.md" --nome "Truque do Chá Gelado (Dra. Ana Lima)"
 vsl.py blocos v1 --marcar        # marca os blocos listados no raio-x, sem tocar no texto
 vsl.py citacoes v1               # confere as aspas do raio-x com a transcrição
 vsl.py comparar                  # estrutura das VSLs lado a lado

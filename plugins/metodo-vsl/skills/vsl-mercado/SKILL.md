@@ -65,7 +65,7 @@ Embaixo, em uma ou duas frases: no que os mecanismos são iguais e no que cada u
 
 - **PROMESSAS DO MERCADO:** quais se repetem, com que prazo e com que número.
 - **ENTREGÁVEIS E OFERTAS:** produto, formato da entrega, preço, garantia e bônus de cada uma.
-- **PROVAS QUE O MERCADO USA:** os estudos, as autoridades e os números que aparecem, e em quantas VSLs. Anote quantos estudos cada VSL usa: a contagem está em PROVAS do raio-x de cada uma, e `vsl.py estudos` dá a pista.
+- **PROVAS QUE O MERCADO USA:** os estudos, as autoridades e os números que aparecem, e em quantas VSLs. Anote quantos estudos cada VSL usa: `vsl.py estudos` lista as frases que citam estudo em cada uma; confira lendo.
 
 ### 5. Persona do mercado
 
@@ -102,7 +102,7 @@ Quando ele responder, registre a referência:
 vsl.py referencia v2
 ```
 
-Com o `v2` depois, o comando registra a referência. Depois disso, `vsl.py referencia` sozinho só mostra qual é. O script responde com a conta de estudos dessa VSL: as fontes que ela nomeia mais as vezes em que cita estudo sem dizer de quem é. É uma pista: confira com a seção PROVAS do raio-x dela. O número que valer vai ser o teto de estudos do nosso roteiro (regra 9). Escreva as três decisões na seção DECISÕES.
+Com o `v2` depois, o comando registra a referência. Depois disso, `vsl.py referencia` sozinho só mostra qual é. O script responde com a conta de estudos dessa VSL: as fontes que ela nomeia mais as vezes em que cita estudo sem dizer de quem é. É uma pista: confira lendo as frases que `vsl.py estudos v2` lista. O número que valer vai ser o teto de estudos do nosso roteiro (regra 9). Escreva as três decisões na seção DECISÕES.
 
 ### 8. Aprovação
 

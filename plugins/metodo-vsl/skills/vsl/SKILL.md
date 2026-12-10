@@ -13,7 +13,7 @@ Esta skill é o maestro. Ela prepara o projeto e diz qual etapa vem agora. São 
 
 | # | Etapa | Skill | O que sai | Só segue quando |
 |---|---|---|---|---|
-| 00 | Preparação | `vsl` (esta) | Pasta do projeto e transcrições cadastradas | Há pelo menos uma transcrição (o método pede 3) |
+| 00 | Preparação | `vsl` (esta) | Pasta do projeto e a VSL do concorrente cadastrada | Há uma transcrição cadastrada |
 | 01 | Raio-X | `vsl-raio-x` | `01-concorrentes/vN-nome/raio-x.md`, um por concorrente | Citações conferidas e raio-x aprovado |
 | 02 | Análise de mercado | `vsl-mercado` | `02-mercado.md` | Aprovada, com a VSL de referência escolhida |
 | 03 | Tese de marketing | `vsl-tese` | `03-tese.md` (a tese, com o outline dentro dela), mais `03-expert.md` e `03-argumentos.md` | `checklist tese` passa e a tese é aprovada |
@@ -39,7 +39,7 @@ Se o comando `python3` não existir (acontece no Windows), use `python`. O scrip
 ## Sempre comece assim
 
 1. Rode `vsl.py status`.
-2. Se não existe projeto, vá para a Preparação, logo abaixo.
+2. Se não existe projeto, ou se o usuário pediu para começar uma VSL nova, vá para a Preparação, logo abaixo.
 3. Se existe, leia o que o status devolveu. Ele mostra cada etapa e a linha `PRÓXIMO PASSO`.
 4. Leia as regras em `${CLAUDE_PLUGIN_ROOT}/referencias/regras.md` (ou `<pasta desta skill>/../../referencias/regras.md`).
 5. Se o usuário já pediu uma etapa ("faz o raio-x da V2"), abra a skill dela e siga. Se ele só perguntou onde o projeto está, responda em duas ou três linhas com a etapa atual e o próximo passo, e pare aí.
@@ -48,35 +48,37 @@ Não pule etapa. Se o usuário pedir para escrever a lead sem a tese fechada, di
 
 ## #00 — Preparação
 
-### 1. Criar o projeto
+Quando o usuário pede para começar uma VSL nova, **peça só a VSL do concorrente**, com uma frase:
 
-Pergunte o nome da oferta e o nome do expert, se o usuário ainda não disse. Depois:
+> Me mande a transcrição da VSL do concorrente (o arquivo, o caminho dele ou o texto colado aqui).
 
-```bash
-vsl.py novo "Nome da oferta" --expert "Nome do expert" --nicho "nicho"
-```
+Não pergunte mais nada: nem nome da oferta, nem expert, nem nicho, nem a duração do vídeo, nem outras transcrições, nem arquivos de padrão de escrita. Se ele já mandou a transcrição junto com o pedido, não pergunte nada e siga.
 
-Isso cria, dentro da pasta em que a sessão está aberta, a pasta `VSL - <oferta> - <data>` com os arquivos do método já no modelo. Não crie essa estrutura à mão.
+Com a transcrição na mão, faça tudo de uma vez:
 
-### 2. Cadastrar as transcrições
+1. Crie o projeto, sem nome de oferta:
 
-O método trabalha com a transcrição das VSLs dos concorrentes, uma por arquivo (`.md`, `.txt`, `.srt` ou `.vtt`). O ideal são 3.
+   ```bash
+   vsl.py novo
+   ```
 
-```bash
-vsl.py concorrente "<arquivo da transcrição>" --nome "Nome do concorrente" --duracao 38:20
-```
+   Isso cria, dentro da pasta em que a sessão está aberta, a pasta `VSL - <data>` com os arquivos do método já no modelo. Não crie essa estrutura à mão. O nome da oferta, o expert e o nicho ficam para a tese (`vsl.py oferta "Nome" --expert "Nome" --nicho "nicho"`).
 
-- `--duracao` é a duração real do vídeo. Com ela a minutagem de cada bloco sai certa. Sem ela o script estima a 150 palavras por minuto.
-- Cada concorrente ganha uma etiqueta (V1, V2, V3), uma pasta e um `raio-x.md` em branco.
-- A transcrição cadastrada vira leitura. O texto dela não se edita (regra 2).
+2. Se o usuário colou o texto, grave exatamente o que ele colou, sem mexer, em `<pasta do projeto>/transcricao-colada.md`, e use esse arquivo no passo seguinte.
+
+3. Leia o começo da transcrição para achar o nome do produto ou do truque e quem apresenta, e cadastre:
+
+   ```bash
+   vsl.py -p "<pasta do projeto>" concorrente "<arquivo>" --nome "Truque do Chá Gelado (Dra. Ana Lima)"
+   ```
+
+   Se a transcrição não deixar claro, use o nome do arquivo. O concorrente vira a V1, com uma pasta e um `raio-x.md` em branco. A transcrição cadastrada vira leitura: o texto dela não se edita (regra 2). Se o usuário disser a duração do vídeo, acrescente `--duracao 38:20`; não pergunte.
+
+4. Abra a skill `vsl-raio-x` e faça o raio-x da V1, nesta mesma resposta.
 
 Se o usuário só tem o vídeo, ele precisa transcrever antes. Este plugin não transcreve.
 
-**Quais concorrentes escolher:** os que estão rodando de verdade. O critério do método é anúncio ativo há mais de 7 dias. Se o usuário pedir ajuda para escolher, pergunte quais ofertas ele já viu rodando no nicho; não invente concorrente.
-
-### 3. Mostrar onde está
-
-Rode `vsl.py status` de novo e diga ao usuário, em poucas linhas: quantas VSLs foram cadastradas, quantas palavras e minutos cada uma tem, e que o próximo passo é o raio-x da V1.
+**Os outros concorrentes** entram depois, um por vez, do mesmo jeito (`concorrente`), quando o usuário mandar. Para a análise de mercado o método pede 3. Se ele pedir ajuda para escolher, o critério é anúncio ativo há mais de 7 dias; não invente concorrente.
 
 ## As regras, em uma linha cada
 
@@ -102,6 +104,7 @@ vsl.py ajuda
 |---|---|
 | Ver onde o projeto está | `status` |
 | Cadastrar ou trocar uma transcrição | `concorrente ARQ --nome "Nome"` · `concorrente ARQ --substituir vN` |
+| Registrar a oferta, o expert e o nicho | `oferta "Nome" --expert "Nome" --nicho "nicho"` |
 | Conferir se nenhuma transcrição foi alterada | `integridade` |
 | Registrar uma aprovação dita pelo usuário | `aprovar raio-x v1` · `mercado` · `tese` · `bloco 03` · `lead 02` · `final` |
 | Contar palavras e minutagem de qualquer arquivo | `contar ARQ --alvo N` |
