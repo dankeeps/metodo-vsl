@@ -33,20 +33,15 @@ Um one pager por concorrente. Tudo aqui sai SÓ da transcrição deste concorren
 Os blocos na ordem em que aparecem no vídeo, só com as categorias do prompt (Lead, Background Story,
 Emotional Story, Discovery Story, Mecanismo do Problema, Mecanismo da Solução, Product Build Up, Oferta).
 Embaixo de cada um, o primeiro parágrafo entre aspas, copiado da transcrição a partir de onde a frase começa.
+Dois blocos juntos viram um só: "Mecanismo da Solução junto com Product Build Up".
+A seção termina no último bloco.
 
 **1. Lead**
-“primeiro parágrafo do bloco”
 
-**7. Oferta**
-“primeiro parágrafo do bloco”
-A ancoragem de preço começa em: “frase da transcrição”
+> “primeiro parágrafo do bloco”
 
-O que não cabe nas categorias (inimigo comum, conexão emocional, FAQ…) vai em Pontos de atenção,
-com a frase em que começa.
 Depois rode:  vsl.py blocos {{TAG}} --marcar
 -->
-
-**Pontos de atenção:**
 
 ## MECANISMO DO PROBLEMA
 
@@ -60,18 +55,18 @@ Depois rode:  vsl.py blocos {{TAG}} --marcar
 
 ## ENTREGÁVEIS
 
-**Apresentados de forma indireta**
+**Entregáveis apresentados de forma indireta (Product Build Up)**
 
-**Apresentados de forma direta**
+**Entregáveis apresentados de forma direta**
 
-<!-- No título, o nome do produto e o preço que a VSL dá a ele: (Nome do produto, R$ 697). -->
+<!-- No título, o nome do produto entre parênteses. Comece por "Programa principal (R$ preço):" e os itens. -->
 
 **Bônus**
 
+<!-- Troque o título pelo número: "6 bônus". -->
+
 | Bônus | Valor |
 |---|---|
-
-<!-- Embaixo da tabela, uma frase: se os valores batem e qual é a oferta final (preço, parcelas, condição). -->
 
 ## ONE BELIEVE
 

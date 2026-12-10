@@ -1434,7 +1434,7 @@ def cmd_novo(a):
                         "concorrentes": [], "aprovacoes": {}})
     print("Projeto criado: %s" % p)
     print("Próximo passo: cadastrar a VSL do concorrente:")
-    print('  vsl.py -p "%s" concorrente "<arquivo da transcrição>" --nome "<produto ou truque (expert)>"' % p)
+    print('  vsl.py -p "%s" concorrente "<arquivo da transcrição>" --nome "<nome do expert>"' % p)
 
 
 def cmd_oferta(a):

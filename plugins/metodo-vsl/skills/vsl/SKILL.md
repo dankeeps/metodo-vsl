@@ -66,10 +66,10 @@ Com a transcrição na mão, faça tudo de uma vez:
 
 2. Se o usuário colou o texto, grave exatamente o que ele colou, sem mexer, em `<pasta do projeto>/transcricao-colada.md`, e use esse arquivo no passo seguinte.
 
-3. Leia o começo da transcrição para achar o nome do produto ou do truque e quem apresenta, e cadastre:
+3. Leia o começo da transcrição para achar o nome do expert que apresenta a VSL, e cadastre:
 
    ```bash
-   vsl.py -p "<pasta do projeto>" concorrente "<arquivo>" --nome "Truque do Chá Gelado (Dra. Ana Lima)"
+   vsl.py -p "<pasta do projeto>" concorrente "<arquivo>" --nome "Dra. Ana Lima"
    ```
 
    Se a transcrição não deixar claro, use o nome do arquivo. O concorrente vira a V1, com uma pasta e um `raio-x.md` em branco. A transcrição cadastrada vira leitura: o texto dela não se edita (regra 2). Se o usuário disser a duração do vídeo, acrescente `--duracao 38:20`; não pergunte.

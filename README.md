@@ -74,7 +74,7 @@ Quem roda é a IA, mas dá para usar na mão:
 
 ```bash
 vsl.py novo                      # cria o projeto; o nome da oferta pode vir depois (vsl.py oferta "Nome")
-vsl.py concorrente "transcricao.md" --nome "Truque do Chá Gelado (Dra. Ana Lima)"
+vsl.py concorrente "transcricao.md" --nome "Dra. Ana Lima"
 vsl.py blocos v1 --marcar        # marca os blocos listados no raio-x, sem tocar no texto
 vsl.py citacoes v1               # confere as aspas do raio-x com a transcrição
 vsl.py comparar                  # estrutura das VSLs lado a lado

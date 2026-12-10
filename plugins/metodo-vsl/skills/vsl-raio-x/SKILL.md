@@ -14,7 +14,7 @@ O raio-x é a ficha de **uma** VSL. É dele que saem, mais à frente, a análise
 
 O `raio-x.md` é um one pager com estas seções, nesta ordem, e nada além delas:
 
-1. ONE PAGER, e embaixo o nome do produto ou do truque com o expert entre parênteses: `Truque do Chá Gelado (Dra. Ana Lima)`.
+1. ONE PAGER, e embaixo o nome do expert da VSL.
 2. ÂNGULO DE MERCADO
 3. NÍVEL DE SOFISTICAÇÃO
 4. BLOCOS DA VSL (ORDEM)
@@ -94,7 +94,6 @@ No chat, **não cole o arquivo inteiro**. Mostre um resumo curto:
 - nível de sofisticação e o porquê, em uma linha;
 - mecanismo do problema e mecanismo da solução, uma frase cada;
 - a lista dos blocos, na ordem, só com os nomes;
-- os pontos de atenção.
 
 Diga onde está o arquivo completo. Quando o usuário aprovar com as palavras dele:
 
@@ -110,7 +109,7 @@ A pergunta de cada seção é feita **para a transcrição**. A resposta vai par
 
 ### Título
 
-Embaixo de ONE PAGER, o nome do produto ou do truque que a VSL vende e, entre parênteses, quem apresenta: `Truque do Chá Gelado (Dra. Ana Lima)`. É o mesmo nome do cadastro do concorrente.
+Embaixo de ONE PAGER, o nome do expert que apresenta a VSL.
 
 ### ÂNGULO DE MERCADO
 
@@ -143,29 +142,30 @@ No arquivo: **Nível 4.** numa linha. **Por que:** um tópico por argumento, cad
 >
 > Me entregue o primeiro parágrafo de cada parte da VSL para eu identificar onde começa.
 
-No arquivo, os blocos na ordem em que aparecem no vídeo, numerados, e embaixo de cada um o primeiro parágrafo entre aspas, copiado da transcrição sem ajuste (uma ou duas frases bastam; pode terminar em reticências):
+No arquivo, os blocos na ordem em que aparecem no vídeo, numerados, e embaixo de cada um o primeiro parágrafo entre aspas, como citação, copiado da transcrição sem ajuste:
 
 ```markdown
-**1. Lead**
-“primeiro parágrafo do Lead, copiado da transcrição”
-**2. Discovery Story**
-“primeiro parágrafo da Discovery Story…”
-**7. Oferta**
-“primeiro parágrafo da Oferta…”
-A ancoragem de preço começa em: “frase em que a ancoragem começa…”
-**8. Emotional Story (dentro da Oferta)**
-“primeiro parágrafo da Emotional Story…”
-**Pontos de atenção:**
-- **Bloco sem categoria:** entre o Lead e a Discovery há um bloco de “inimigo comum” que não se encaixa nas categorias. Ele começa em “frase da transcrição”.
-- **FAQ:** depois do fechamento há um FAQ, que começa em “frase da transcrição”.
+**1\. Lead**
+
+> “primeiro parágrafo do Lead, copiado da transcrição”
+
+**2\. Mecanismo do Problema**
+
+> “primeiro parágrafo do Mecanismo do Problema”
+
+**6\. Mecanismo da Solução junto com Product Build Up**
+
+> “primeiro parágrafo do bloco”
+
+**7\. Oferta**
+
+> “primeiro parágrafo da Oferta”
 ```
 
 - Use só os nomes das categorias do prompt. A Tese de Marketing entra como dois blocos: **Mecanismo do Problema** e **Mecanismo da Solução**.
-- Um bloco que aparece dentro de outro ganha o complemento entre parênteses: `Emotional Story (dentro da Oferta)`.
-- Se a categoria não existe nessa VSL, ela não entra na lista; diga isso em Pontos de atenção se fizer falta.
-- Na Oferta, acrescente a linha `A ancoragem de preço começa em:` com a frase da transcrição.
-- O que não cabe nas categorias (inimigo comum, conexão emocional com o público, FAQ, fechamento) **não vira bloco**: vai em **Pontos de atenção**, com o que é, onde fica e a frase em que começa.
-- Sem sub-blocos e sem tabela de minutagem.
+- Quando dois blocos vêm juntos no vídeo, um bloco só com os dois nomes: `Mecanismo da Solução junto com Product Build Up`.
+- Se a categoria não existe nessa VSL, ela não entra na lista.
+- A seção termina no último bloco. Não há Pontos de atenção, sub-blocos nem tabela de minutagem.
 - Comece onde a frase começa na transcrição, e não no meio dela. O script procura a partir do bloco anterior, então frase que se repete no vídeo não confunde.
 
 Como reconhecer cada bloco: `referencias/blocos-da-vsl.md`.
@@ -199,10 +199,9 @@ No arquivo: dois grupos, **Mecanismo do problema: por que a pessoa não…** (co
 
 No arquivo:
 
-- **Apresentados de forma indireta:** o que aparece antes da oferta (a receita, as fases, os pilares), com o que a VSL não revela.
-- **Apresentados de forma direta (Nome do produto, R$ preço):** o que a pessoa recebe ao comprar.
-- **N bônus** (troque o título pelo número: `6 bônus`): tabela com as colunas Bônus e Valor.
-- Embaixo da tabela, uma frase: se os valores batem (quanto somam os bônus, o total com o produto) e qual é a oferta final (preço, parcelas, condição).
+- **Entregáveis apresentados de forma indireta (Product Build Up):** o que aparece antes da oferta (as fases, os pilares, a receita), em tópicos, com o que a VSL não revela.
+- **Entregáveis apresentados de forma direta (Nome do produto):** o que a pessoa recebe ao comprar, começando por `Programa principal (R$ preço):` e os itens em tópicos.
+- **N bônus** (troque o título pelo número: `6 bônus`): tabela com as colunas Bônus e Valor. Se o valor dito na apresentação do bônus for diferente do que entra na soma, use duas colunas: Valor na apresentação e Valor na soma. O que a VSL não diz fica `não informado`.
 
 ### ONE BELIEVE
 
@@ -236,13 +235,13 @@ No arquivo, três grupos: **Crenças que a VSL quebra** (a crença entre aspas, 
 
 > Agora, com base na VSL que estamos trabalhando, preciso que me liste as principais "soluções comuns" mencionadas.
 
-No arquivo: uma linha por solução, com o que a VSL diz dela depois dos dois-pontos.
+No arquivo: em grupos por tipo, cada grupo com um título em negrito (Dietas, Remédios e tratamentos, Produtos…). Uma linha por solução: o nome dela em negrito e, depois dos dois-pontos, o que a VSL diz dela.
 
 ### SITUAÇÕES DE CONEXÃO
 
 > Agora, com base na VSL que estamos trabalhando, preciso que me liste as principais "situações do dia a dia da pessoa" mencionadas. Tipo, como é o dia a dia dela convivendo com o problema.
 
-No arquivo: em grupos por momento do dia ou da vida, cada grupo com um título em negrito (Ao acordar, Na alimentação, No dia a dia, Na rotina de tentativas, Na cabeça).
+No arquivo: em grupos por momento do dia ou da vida, cada grupo com um título em negrito (Na balança, Na alimentação, No fim do dia, No corpo, Na rotina de tentativas, Na cabeça).
 
 ## O tom
 
