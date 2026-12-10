@@ -30,7 +30,7 @@ O `raio-x.md` é um one pager com estas seções, nesta ordem, e nada além dela
 14. SOLUÇÕES COMUNS
 15. SITUAÇÕES DE CONEXÃO
 
-O arquivo já está na pasta do concorrente com esses títulos. Preencha embaixo de cada um. **Não acrescente** seção de formato, de provas, tabela de minutagem, sub-blocos ou qualquer outra coisa que não esteja nesta lista. O que cada seção leva está no guia mais abaixo.
+O arquivo já está na pasta do concorrente com esses títulos. Preencha embaixo de cada um, no formato do exemplo pronto: `referencias/exemplos/one-pager-exemplo.md`. **Não acrescente** seção de formato, de provas, tabela de minutagem, sub-blocos ou qualquer outra coisa que não esteja nesta lista. O que cada seção leva está no guia mais abaixo.
 
 ## O script
 
@@ -247,7 +247,7 @@ No arquivo: em grupos por momento do dia ou da vida, cada grupo com um título e
 
 Regra 3. Escreva a informação, e não "a VSL diz que". Nada de resposta inflada, nada de telegrama. Uma frase que se sustenta, depois o detalhe que importa.
 
-Exemplo de tom e de profundidade: `referencias/exemplos/raio-x-exemplo.md`. Ele é de antes deste formato e tem sub-blocos nos blocos da VSL: não copie isso. A estrutura que vale é a do `raio-x.md` que está na pasta do concorrente. O exemplo é de outra oferta: nada dele entra no seu raio-x.
+Exemplo pronto, com o formato, o tom e a profundidade que valem: `referencias/exemplos/one-pager-exemplo.md`. Siga esse formato seção por seção. O exemplo é de outra oferta: o conteúdo dele não entra no seu raio-x. O `raio-x-exemplo.md`, na mesma pasta, é de antes deste formato (tem sub-blocos e Pontos de atenção): não use como modelo.
 
 ## Se o usuário preferir seção por seção
 

@@ -9,6 +9,7 @@ Um one pager por concorrente. Tudo aqui sai SÓ da transcrição deste concorren
 - Tom de briefing: escreva a informação direta. Nada de "a VSL diz que".
 - Só estas seções, nesta ordem. Não acrescente seção, tabela de minutagem nem sub-bloco.
 - Os comentários como este podem ficar no arquivo: o script ignora.
+Exemplo pronto, com o formato que vale: referencias/exemplos/one-pager-exemplo.md
 -->
 
 ## ÂNGULO DE MERCADO

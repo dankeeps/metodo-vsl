@@ -116,4 +116,4 @@ vsl.py ajuda
 - `referencias/regras.md`: as 9 regras, com o motivo de cada uma.
 - `referencias/blocos-da-vsl.md`: como reconhecer cada bloco e o que mora em cada um.
 - `referencias/origem-do-metodo.md`: de onde veio cada etapa e o que o método deixou de repetir.
-- `referencias/exemplos/`: um raio-x e uma tese de marketing prontos, para ver o formato.
+- `referencias/exemplos/`: um one pager (raio-x) e uma tese de marketing prontos, para ver o formato. O raio-x segue o `one-pager-exemplo.md`.

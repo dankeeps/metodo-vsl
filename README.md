@@ -106,7 +106,8 @@ As nove regras, com o motivo de cada uma: `plugins/metodo-vsl/referencias/regras
 | `referencias/blocos-da-vsl.md` | Como reconhecer cada bloco e o que mora em cada um |
 | `referencias/origem-do-metodo.md` | De onde veio cada fase e o que o método deixou de repetir |
 | `referencias/prompts-originais.md` | Os prompts do método, como eram antes de virar skill |
-| `referencias/exemplos/raio-x-exemplo.md` | Um raio-x pronto |
+| `referencias/exemplos/one-pager-exemplo.md` | Um raio-x pronto, no formato que vale |
+| `referencias/exemplos/raio-x-exemplo.md` | Um raio-x no formato antigo |
 | `referencias/exemplos/tese-exemplo.md` | Uma tese de marketing pronta |
 | `modelos/` | O modelo de cada arquivo do projeto |
 
